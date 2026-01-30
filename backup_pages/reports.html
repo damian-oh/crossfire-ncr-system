@@ -1,0 +1,394 @@
+<!-- This is a backup page: currently not used -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCR Reports - CrossFire NCR System</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" role="banner">
+        <h1>
+            <div class="logo" aria-label="CrossFire Logo">
+                <img src="assets/logo/crossfire-logo.PNG" alt="CrossFire Logo">
+            </div>
+            CrossFire NCR System
+        </h1>
+        <div class="user-info">
+            <span class="user-role">Engineering Manager</span>
+            <span class="user-name">Alex Smith</span>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+        <ul class="nav-list">
+            <li class="nav-item">
+                <a href="eg_index.html" class="nav-link">
+                    <i class="fas fa-tachometer-alt" aria-hidden="true"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="eg_create.html" class="nav-link">
+                    <i class="fas fa-check-circle" aria-hidden="true"></i>
+                    <span>Engineering Actions</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="eg_communications.html" class="nav-link">
+                    <i class="fas fa-comments" aria-hidden="true"></i>
+                    <span>Communications</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="eg_reports.html" class="nav-link active" aria-current="page">
+                    <i class="fas fa-chart-bar" aria-hidden="true"></i>
+                    <span>Reports</span>
+                </a>
+            </li>
+        </ul>
+        <div class="nav-logout">
+            <a href="login.html" class="nav-logout-btn" aria-label="Logout">
+                <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content" class="container" role="main">
+        <!-- 1. Summary Dashboard -->
+        <div class="card">
+            <div class="card-header">
+                <div class="d-flex" style="justify-content: space-between; align-items: center; width: 100%;">
+                    <h3 class="card-title" style="margin: 0;">Summary Dashboard</h3>
+                    <div class="d-flex gap-2" style="align-items: center;">
+                        <button class="btn btn-primary" onclick="exportAllToExcel()" aria-label="Export NCR data">
+                            <i class="fas fa-file-excel" aria-hidden="true"></i> Export NCR Data
+                        </button>
+                        <button class="btn btn-outline" onclick="refreshDashboard()" aria-label="Refresh dashboard">
+                            <i class="fas fa-sync-alt" aria-hidden="true"></i> Refresh
+                        </button>
+                        <button type="button" class="btn btn-outline" id="dashboard-toggle" onclick="toggleDashboardSection()" aria-expanded="true" aria-controls="dashboard-section-content" aria-label="Collapse Summary Dashboard section">
+                            <i class="fas fa-chevron-up" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div id="dashboard-section-content" class="collapsible show">
+                <div class="card-body">
+                <!-- KPIs / Statistics Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-file-alt" aria-hidden="true"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="total-ncrs">20</div>
+                            <div class="stat-label">Total NCRs</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: var(--warning-color);">
+                            <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="active-ncrs" style="color: var(--warning-color);">10</div>
+                            <div class="stat-label">Active</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: var(--success-color);">
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="closed-ncrs" style="color: var(--success-color);">7</div>
+                            <div class="stat-label">Closed</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: var(--info-color);">
+                            <i class="fas fa-edit" aria-hidden="true"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="draft-ncrs" style="color: var(--info-color);">3</div>
+                            <div class="stat-label">Draft</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter Controls -->
+                <div class="filter-section">
+                    <div class="filter-section-header">
+                        <h4 class="filter-section-title">Filter Controls</h4>
+                        <div style="display: flex; flex-direction: column; gap: 1rem; flex: 1;">
+                            <!-- Row 1: Date From, Date To, Status -->
+                            <div class="filter-controls-row">
+                                <div class="form-group">
+                                    <label for="filter-date-from" class="form-label">Date From</label>
+                                    <input type="date" id="filter-date-from" class="form-control" onchange="applyFilters()">
+                                </div>
+                                <div class="form-group">
+                                    <label for="filter-date-to" class="form-label">Date To</label>
+                                    <input type="date" id="filter-date-to" class="form-control" onchange="applyFilters()">
+                                </div>
+                                <div class="form-group">
+                                    <label for="filter-status" class="form-label">Status</label>
+                                    <select id="filter-status" class="form-control" onchange="applyFilters()">
+                                        <option value="">All Status</option>
+                                        <option value="active">Active</option>
+                                        <option value="closed">Closed</option>
+                                        <option value="draft">Draft</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <!-- Row 2: Supplier, Department, Clear All -->
+                            <div class="filter-controls-row">
+                                <div class="form-group">
+                                    <label for="filter-supplier" class="form-label">Supplier</label>
+                                    <select id="filter-supplier" class="form-control" onchange="applyFilters()">
+                                        <option value="">All Suppliers</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="filter-department" class="form-label">Department</label>
+                                    <select id="filter-department" class="form-control" onchange="applyFilters()">
+                                        <option value="">All Departments</option>
+                                        <option value="quality">Quality</option>
+                                        <option value="engineering">Engineering</option>
+                                        <option value="operations">Operations</option>
+                                        <option value="procurement">Procurement</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" style="display: flex; align-items: flex-end;">
+                                    <button class="btn btn-outline" onclick="clearFilters()" aria-label="Clear all filters" style="white-space: nowrap;">
+                                        <i class="fas fa-times" aria-hidden="true"></i> Clear All
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Charts -->
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h4>NCRs by Supplier</h4>
+                        <div class="chart-wrapper">
+                            <canvas id="supplierChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <h4>NCRs by Status</h4>
+                        <div class="chart-wrapper">
+                            <canvas id="statusChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container chart-full-width">
+                        <h4>NCR Activity Timeline (Monthly)</h4>
+                        <div class="chart-wrapper">
+                            <canvas id="timelineChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Detailed NCR Log Table -->
+        <div class="card">
+            <div class="card-header">
+                <div class="d-flex" style="justify-content: space-between; align-items: center; width: 100%;">
+                    <h3 class="card-title" style="margin: 0;">Detailed NCR Log</h3>
+                    <div class="d-flex gap-2" style="align-items: center;">
+                        <button class="btn btn-primary" onclick="exportTableToExcel()" aria-label="Export table to Excel">
+                            <i class="fas fa-file-excel" aria-hidden="true"></i> Export Table
+                        </button>
+                        <button type="button" class="btn btn-outline" id="log-section-toggle" onclick="toggleLogSection()" aria-expanded="false" aria-controls="log-section-content" aria-label="Expand Detailed NCR Log section">
+                            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div id="log-section-content" class="collapsible">
+                <div class="card-body">
+                <!-- Search & Filter Tools -->
+                <div class="filter-section">
+                    <div class="filter-section-header">
+                        <h4 class="filter-section-title">Filter Controls</h4>
+                        <div style="display: flex; flex-direction: column; gap: 1rem; flex: 1;">
+                            <!-- Row 1: NCR Number, Supplier, Date From, Date To -->
+                            <div class="filter-controls-row">
+                                <div class="form-group">
+                                    <label for="log-filter-ncr-number" class="form-label">NCR Number</label>
+                                    <input type="text" id="log-filter-ncr-number" class="form-control" placeholder="e.g., 2024-001" onchange="applyLogFilters()" onkeyup="applyLogFilters()">
+                                </div>
+                                <div class="form-group">
+                                    <label for="log-filter-supplier" class="form-label">Supplier</label>
+                                    <select id="log-filter-supplier" class="form-control" onchange="applyLogFilters()">
+                                        <option value="">All Suppliers</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="log-filter-date-from" class="form-label">Date From</label>
+                                    <input type="date" id="log-filter-date-from" class="form-control" onchange="applyLogFilters()">
+                                </div>
+                                <div class="form-group">
+                                    <label for="log-filter-date-to" class="form-label">Date To</label>
+                                    <input type="date" id="log-filter-date-to" class="form-control" onchange="applyLogFilters()">
+                                </div>
+                            </div>
+                            <!-- Row 2: Status, Department, Clear All -->
+                            <div class="filter-controls-row">
+                                <div class="form-group">
+                                    <label for="log-filter-status" class="form-label">Status</label>
+                                    <select id="log-filter-status" class="form-control" onchange="applyLogFilters()">
+                                        <option value="">All Status</option>
+                                        <option value="active">Active</option>
+                                        <option value="closed">Closed</option>
+                                        <option value="draft">Draft</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="log-filter-department" class="form-label">Department</label>
+                                    <select id="log-filter-department" class="form-control" onchange="applyLogFilters()">
+                                        <option value="">All Departments</option>
+                                        <option value="quality">Quality</option>
+                                        <option value="engineering">Engineering</option>
+                                        <option value="operations">Operations</option>
+                                        <option value="procurement">Procurement</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" style="display: flex; align-items: flex-end;">
+                                    <button class="btn btn-outline" onclick="clearLogFilters()" aria-label="Clear all filters" style="white-space: nowrap;">
+                                        <i class="fas fa-times" aria-hidden="true"></i> Clear All
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table" role="table" aria-label="NCR Log">
+                        <thead>
+                            <tr role="row">
+                                <th scope="col" role="columnheader" class="sortable" onclick="sortReportsTable('ncr-number')" tabindex="0">
+                                    NCR Number
+                                    <span class="sort-indicator" id="sort-ncr-number">
+                                        <i class="fas fa-sort"></i>
+                                    </span>
+                                </th>
+                                <th scope="col" role="columnheader" class="sortable" onclick="sortReportsTable('supplier')" tabindex="0">
+                                    Supplier
+                                    <span class="sort-indicator" id="sort-supplier">
+                                        <i class="fas fa-sort"></i>
+                                    </span>
+                                </th>
+                                <th scope="col" role="columnheader" class="sortable" onclick="sortReportsTable('creation-date')" tabindex="0">
+                                    Creation Date
+                                    <span class="sort-indicator" id="sort-creation-date">
+                                        <i class="fas fa-sort"></i>
+                                    </span>
+                                </th>
+                                <th scope="col" role="columnheader">Status</th>
+                                <th scope="col" role="columnheader">Department</th>
+                                <th scope="col" role="columnheader">Assigned User</th>
+                                <th scope="col" role="columnheader">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ncr-log-table-body">
+                            <!-- Table rows will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination-container">
+                    <div class="pagination-controls">
+                        <button class="btn btn-outline" id="log-prev-page" onclick="changeLogPage(-1)" disabled>
+                            <i class="fas fa-chevron-left" aria-hidden="true"></i> Previous
+                        </button>
+                        <div class="page-numbers" id="log-page-numbers"></div>
+                        <button class="btn btn-outline" id="log-next-page" onclick="changeLogPage(1)">
+                            Next <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div class="pagination-options">
+                        <label for="log-items-per-page" class="pagination-label">Items per page:</label>
+                        <select id="log-items-per-page" class="form-control" onchange="changeLogItemsPerPage(this.value)" aria-label="Select number of items to display per page">
+                            <option value="3" selected>3</option>
+                            <option value="5">5</option>
+                            <option value="10">10</option>
+                            <option value="15">15</option>
+                            <option value="20">20</option>
+                        </select>
+                    </div>
+                    <div class="pagination-info">
+                        <span id="log-pagination-info">Showing 1-3 of 20 NCRs</span>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Report Generation -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Report Generation</h3>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-primary" onclick="generatePDFReport()" aria-label="Export to PDF">
+                        <i class="fas fa-file-pdf" aria-hidden="true"></i> Export to PDF
+                    </button>
+                    <button class="btn btn-primary" onclick="generateExcelReport()" aria-label="Export log to Excel">
+                        <i class="fas fa-file-excel" aria-hidden="true"></i> Export Log to Excel
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="report-generation-section">
+                    <div class="report-type-section">
+                        <h4>Report Type</h4>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="report-full-internal" name="report-type" value="full-internal" checked>
+                                <label for="report-full-internal">Full Internal Report</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="report-supplier" name="report-type" value="supplier">
+                                <label for="report-supplier">Supplier Report</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. NCR History & Audit Trail -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">NCR History & Audit Trail</h3>
+                <div class="form-group" style="margin: 0;">
+                    <select id="audit-ncr-select" class="form-control" onchange="loadAuditTrail()" style="width: auto;">
+                        <option value="">Select NCR to view history...</option>
+                    </select>
+                </div>
+            </div>
+            <div class="card-body">
+                <div id="audit-trail-content">
+                    <p class="text-muted">Select an NCR from the dropdown above to view its history and audit trail.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="scripts/reports.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>

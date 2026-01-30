@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrossFire NCR System - Engineering Manager Dashboard</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Engineering Manager Dashboard adjustments */
+        #eg-stats-container .stat-item {
+            flex: 1 1 280px;
+            max-width: 340px;
+        }
+
+        #eg-stats-container .stat-label {
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" role="banner">
+        <h1>
+            <div class="logo" aria-label="CrossFire Logo">
+                <img src="../assets/logo/crossfire-logo.PNG" alt="CrossFire Logo">
+            </div>
+            CrossFire NCR System
+        </h1>
+        <div class="user-info">
+            <span class="user-role">Operations Manager</span>
+            <span class="user-name">Sarah Johnson</span>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+        <ul class="nav-list">
+            <li class="nav-item">
+                <a href="index.html" class="nav-link active" aria-current="page">
+                    <i class="fas fa-tachometer-alt" aria-hidden="true"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="create.html" class="nav-link">
+                    <i class="fas fa-check-circle" aria-hidden="true"></i>
+                    <span>Operations Actions</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="communications.html" class="nav-link">
+                    <i class="fas fa-comments" aria-hidden="true"></i>
+                    <span>Communications</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="reports.html" class="nav-link">
+                    <i class="fas fa-chart-bar" aria-hidden="true"></i>
+                    <span>Reports</span>
+                </a>
+            </li>
+        </ul>
+        <div class="nav-logout">
+            <a href="../login.html" class="nav-logout-btn" aria-label="Logout">
+                <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content" class="container" role="main">
+        <!-- Welcome Section (simplified) -->
+        <div class="welcome-header">
+            <h2 class="welcome-title" style="display: inline-flex; align-items: center; gap: 0.5rem; margin: 0;">
+                Welcome, Operations Manager
+                <span class="help-icon"
+                    data-tooltip="Manage Non-Conforming Reports efficiently. Complete Operations Manager Review, track existing ones, and collaborate with Quality and Engineering departments."
+                    aria-label="Help" tabindex="0">
+                    <i class="fas fa-question-circle"></i>
+                </span>
+            </h2>
+        </div>
+
+        <!-- Notifications -->
+        <div class="card notifications-card">
+            <div class="card-header">
+                <h3 class="card-title">Recent Notifications</h3>
+                <div class="notification-actions">
+                    <button class="btn btn-outline" onclick="showAllNotifications()">
+                        <i class="fas fa-eye"></i> Show All
+                    </button>
+                    <button class="btn btn-outline" onclick="markAllNotificationsRead()">
+                        <i class="fas fa-bell"></i> Mark All Read
+                    </button>
+                </div>
+            </div>
+            <div class="card-body" id="notifications-container">
+                <div class="notification notification-info" data-notification-id="ncr-001">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <strong>NCR-2024-001</strong> requires Operations action. Engineering team has completed their
+                        section.
+                    </div>
+                    <button class="notification-close" onclick="closeNotification('ncr-001')"
+                        aria-label="Close notification">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="notification notification-warning" data-notification-id="ncr-003">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div>
+                        <strong>NCR-2024-005</strong> is approaching deadline. Please expedite review process.
+                    </div>
+                    <button class="notification-close" onclick="closeNotification('ncr-003')"
+                        aria-label="Close notification">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="notification notification-info" data-notification-id="ncr-002">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <strong>NCR-2024-007</strong> requires Operations action. Engineering team has completed their
+                        section.
+                    </div>
+                    <button class="notification-close" onclick="closeNotification('ncr-002')"
+                        aria-label="Close notification">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="no-notifications-message" id="no-notifications-message" style="display: none;">
+                    <i class="fas fa-bell-slash"></i>
+                    <div>No notifications</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NCR Statistics & List -->
+        <div class="card stats-card">
+            <div class="card-header">
+                <h3 class="card-title">NCR Statistics & List</h3>
+                <div class="d-flex gap-2 align-items-center" style="flex-wrap: wrap;">
+                    <button class="btn btn-outline" onclick="clearFilter()" aria-label="Clear filter">
+                        <i class="fas fa-times" aria-hidden="true"></i> Clear
+                    </button>
+                    <button class="btn btn-outline export-btn" onclick="exportToExcel()" aria-label="Export to Excel">
+                        <i class="fas fa-file-excel" aria-hidden="true"></i> Export
+                    </button>
+                    <button class="btn btn-outline" id="ncr-list-toggle" onclick="toggleNCRList()" aria-expanded="true"
+                        aria-controls="ncr-list-content" aria-label="Collapse NCR list">
+                        <i class="fas fa-chevron-up" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div id="ncr-list-content" class="collapsible show">
+                    <!-- Interactive Statistics -->
+                    <div class="stats-container" id="eg-stats-container">
+                        <div class="stat-item clickable-stat" onclick="filterNCRsByStatus('')" data-status="">
+                            <div class="stat-number" style="color: var(--primary-color);">15</div>
+                            <div class="stat-label">Total NCRs</div>
+                        </div>
+                        <div class="stat-item clickable-stat active" onclick="filterNCRsByStatus('active')"
+                            data-status="active">
+                            <div class="stat-number" style="color: var(--warning-color);">8</div>
+                            <div class="stat-label">NCRs requiring Operations action</div>
+                        </div>
+                        <div class="stat-item clickable-stat" onclick="filterNCRsByStatus('closed')"
+                            data-status="closed">
+                            <div class="stat-number" style="color: var(--success-color);">7</div>
+                            <div class="stat-label">Closed</div>
+                        </div>
+                    </div>
+
+                    <!-- Filter Status Display -->
+                    <div class="filter-status" id="filter-status" style="display: none;">
+                        <span class="filter-indicator">
+                            <i class="fas fa-filter"></i>
+                            Showing: <strong id="current-filter">All NCRs</strong>
+                            <button class="btn-clear-filter" onclick="clearFilter()" aria-label="Clear filter">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </span>
+                    </div>
+
+                    <!-- NCR List -->
+                    <div class="table-responsive">
+                        <table class="table" role="table" aria-label="NCR List">
+                            <thead>
+                                <tr role="row">
+                                    <th scope="col" role="columnheader" class="sortable"
+                                        onclick="sortTable('ncr-number')" tabindex="0">
+                                        NCR Number
+                                        <span class="sort-indicator" id="sort-ncr-number">
+                                            <i class="fas fa-sort"></i>
+                                        </span>
+                                    </th>
+                                    <th scope="col" role="columnheader" class="sortable"
+                                        onclick="sortTable('supplier-name')" tabindex="0">
+                                        Supplier Name
+                                        <span class="sort-indicator" id="sort-supplier-name">
+                                            <i class="fas fa-sort"></i>
+                                        </span>
+                                    </th>
+                                    <th scope="col" role="columnheader">Item Description</th>
+                                    <th scope="col" role="columnheader">Status</th>
+                                    <th scope="col" role="columnheader" class="sortable"
+                                        onclick="sortTable('created-date')" tabindex="0">
+                                        Creation Date
+                                        <span class="sort-indicator" id="sort-created-date">
+                                            <i class="fas fa-sort"></i>
+                                        </span>
+                                    </th>
+                                    <th scope="col" role="columnheader">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ncr-table-body">
+                                <!-- Page 1: Active NCRs (8) -->
+                                <tr role="row" data-status="active" data-needs-op-review="true">
+                                    <td><strong><a href="edit.html?id=2024-001&created=2024-01-15"
+                                                class="ncr-number-link">2024-001</a></strong></td>
+                                    <td>Precision Valves Inc.</td>
+                                    <td>Valve Assembly V-001 (SAP: 12345)</td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td>2024-01-15</td>
+                                    <td>
+                                        <button class="btn btn-primary"
+                                            onclick="location.href='create.html?id=2024-001&created=2024-01-15'"
+                                            aria-label="Review NCR 2024-001">
+                                            <i class="fas fa-clipboard-check" aria-hidden="true"></i> Review
+                                        </button>
+                                        <button class="btn btn-secondary"
+                                            onclick="location.href='edit.html?id=2024-001&created=2024-01-15'"
+                                            aria-label="Edit NCR 2024-001">
+                                            <i class="fas fa-edit" aria-hidden="true"></i> Edit
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr role="row" data-status="active" data-needs-op-review="true">
+                                    <td><strong><a href="edit.html?id=2024-003&created=2024-02-08"
+                                                class="ncr-number-link">2024-003</a></strong></td>
+                                    <td>Gasket Solutions Ltd.</td>
+                                    <td>Gasket G-150 (SAP: 54321)</td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td>2024-02-08</td>
+                                    <td>
+                                        <button class="btn btn-primary"
+                                            onclick="location.href='create.html?id=2024-003&created=2024-02-08'"
+                                            aria-label="Review NCR 2024-003">
+                                            <i class="fas fa-clipboard-check" aria-hidden="true"></i> Review
+                                        </button>
+                                        <button class="btn btn-secondary"
+                                            onclick="location.href='edit.html?id=2024-003&created=2024-02-08'"
+                                            aria-label="Edit NCR 2024-003">
+                                            <i class="fas fa-edit" aria-hidden="true"></i> Edit
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr role="row" data-status="active" data-needs-op-review="true">
+                                    <td><strong><a href="edit.html?id=2024-005&created=2024-03-05"
+                                                class="ncr-number-link">2024-005</a></strong></td>
+                                    <td>Electrical Systems Ltd.</td>
+                                    <td>Control Panel CP-400 (SAP: 33333)</td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td>2024-03-05</td>
+                                    <td>
+                                        <button class="btn btn-primary"
+                                            onclick="location.href='create.html?id=2024-005&created=2024-03-05'"
+                                            aria-label="Review NCR 2024-005">
+                                            <i class="fas fa-clipboard-check" aria-hidden="true"></i> Review
+                                        </button>
+                                        <button class="btn btn-secondary"
+                                            onclick="location.href='edit.html?id=2024-005&created=2024-03-05'"
+                                            aria-label="Edit NCR 2024-005">
+                                            <i class="fas fa-edit" aria-hidden="true"></i> Edit
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr role="row" data-status="active" data-needs-op-review="true">
+                                    <td><strong><a href="edit.html?id=2024-007&created=2024-04-12"
+                                                class="ncr-number-link">2024-007</a></strong></td>
+                                    <td>Precision Valves Inc.</td>
+                                    <td>Valve Assembly V-002 (SAP: 55555)</td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td>2024-04-12</td>
+                                    <td>
+                                        <button class="btn btn-primary"
+                                            onclick="location.href='create.html?id=2024-007&created=2024-04-12'"
+                                            aria-label="Review NCR 2024-007">
+                                            <i class="fas fa-clipboard-check" aria-hidden="true"></i> Review
+                                        </button>
+                                        <button class="btn btn-secondary"
+                                            onclick="location.href='edit.html?id=2024-007&created=2024-04-12'"
+                                            aria-label="Edit NCR 2024-007">
+                                            <i class="fas fa-edit" aria-hidden="true"></i> Edit
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr role="row" data-status="active" data-needs-op-review="true">
+                                    <td><strong><a href="edit.html?id=2024-008&created=2024-05-03"
+                                                class="ncr-number-link">2024-008</a></strong></td>
+                                    <td>Metal Works Corp.</td>
+                                    <td>Pipe Fitting PF-210 (SAP: 66666)</td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td>2024-05-03</td>
+                                    <td>
+                                        <button class="btn btn-primary"
+                                            onclick="location.href='create.html?id=2024-008&created=2024-05-03'"
+                                            aria-label="Review NCR 2024-008">
+                                            <i class="fas fa-clipboard-check" aria-hidden="true"></i> Review
+                                        </button>
+                                        <button class="btn btn-secondary"
+                                            onclick="location.href='edit.html?id=2024-008&created=2024-05-03'"
+                                            aria-label="Edit NCR 2024-008">
+                                            <i class="fas fa-edit" aria-hidden="true"></i> Edit
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr role="row" data-status="active" data-needs-op-review="true">
+                                    <td><strong><a href="edit.html?id=2024-010&created=2024-06-10"
+                                                class="ncr-number-link">2024-010</a></strong></td>
+                                    <td>Steel Components Corp.</td>
+                                    <td>Steel Plate SP-300 (SAP: 88888)</td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td>2024-06-10</td>
+                                    <td>
+                                        <button class="btn btn-primary"
+                                            onclick="location.href='create.html?id=2024-010&created=2024-06-10'"
+                                            aria-label="Review NCR 2024-010">
+                                            <i class="fas fa-clipboard-check" aria-hidden="true"></i> Review
+                                        </button>
+                                        <button class="btn btn-secondary"
+                                            onclick="location.href='edit.html?id=2024-010&created=2024-06-10'"
+                                            aria-label="Edit NCR 2024-010">
+                                            <i class="fas fa-edit" aria-hidden="true"></i> Edit
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr role="row" data-status="active" data-needs-op-review="true">
+                                    <td><strong><a href="edit.html?id=2024-012&created=2024-07-15"
+                                                class="ncr-number-link">2024-012</a></strong></td>
+                                    <td>Hydraulic Systems Inc.</td>
+                                    <td>Hydraulic Pump HP-600 (SAP: 10101)</td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td>2024-07-15</td>
+                                    <td>
+                                        <button class="btn btn-primary"
+                                            onclick="location.href='create.html?id=2024-012&created=2024-07-15'"
+                                            aria-label="Review NCR 2024-012">
+                                            <i class="fas fa-clipboard-check" aria-hidden="true"></i> Review
+                                        </button>
+                                        <button class="btn btn-secondary"
+                                            onclick="location.href='edit.html?id=2024-012&created=2024-07-15'"
+                                            aria-label="Edit NCR 2024-012">
+                                            <i class="fas fa-edit" aria-hidden="true"></i> Edit
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr role="row" data-status="active" data-needs-op-review="true">
+                                    <td><strong><a href="edit.html?id=2024-013&created=2024-07-30"
+                                                class="ncr-number-link">2024-013</a></strong></td>
+                                    <td>Precision Valves Inc.</td>
+                                    <td>Valve Assembly V-003 (SAP: 20202)</td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td>2024-07-30</td>
+                                    <td>
+                                        <button class="btn btn-primary"
+                                            onclick="location.href='create.html?id=2024-013&created=2024-07-30'"
+                                            aria-label="Review NCR 2024-013">
+                                            <i class="fas fa-clipboard-check" aria-hidden="true"></i> Review
+                                        </button>
+                                        <button class="btn btn-secondary"
+                                            onclick="location.href='edit.html?id=2024-013&created=2024-07-30'"
+                                            aria-label="Edit NCR 2024-013">
+                                            <i class="fas fa-edit" aria-hidden="true"></i> Edit
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Page 2: Closed NCRs (7) -->
+                                <tr role="row" data-status="closed">
+                                    <td><strong>2024-002</strong></td>
+                                    <td>Metal Works Corp.</td>
+                                    <td>Pipe Fitting PF-205 (SAP: 67890)</td>
+                                    <td><span class="status-badge status-closed">Closed</span></td>
+                                    <td>2024-01-22</td>
+                                    <td>
+                                        <button class="btn btn-outline" onclick="location.href='../qa/create.html'"
+                                            aria-label="View NCR 2024-002 details">
+                                            <i class="fas fa-eye" aria-hidden="true"></i> View
+                                        </button>
+                                        <button class="btn btn-outline" onclick="downloadPDF('2024-002')"
+                                            aria-label="Download PDF for NCR 2024-002">
+                                            <i class="fas fa-file-pdf" aria-hidden="true"></i> PDF
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr role="row" data-status="closed">
+                                    <td><strong>2024-004</strong></td>
+                                    <td>Steel Components Corp.</td>
+                                    <td>Steel Plate SP-200 (SAP: 11111)</td>
+                                    <td><span class="status-badge status-closed">Closed</span></td>
+                                    <td>2024-02-18</td>
+                                    <td>
+                                        <button class="btn btn-outline" onclick="location.href='../qa/create.html'"
+                                            aria-label="View NCR 2024-004 details">
+                                            <i class="fas fa-eye" aria-hidden="true"></i> View
+                                        </button>
+                                        <button class="btn btn-outline" onclick="downloadPDF('2024-004')"
+                                            aria-label="Download PDF for NCR 2024-004">
+                                            <i class="fas fa-file-pdf" aria-hidden="true"></i> PDF
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr role="row" data-status="closed">
+                                    <td><strong>2024-006</strong></td>
+                                    <td>Hydraulic Systems Inc.</td>
+                                    <td>Hydraulic Cylinder HC-500 (SAP: 44444)</td>
+                                    <td><span class="status-badge status-closed">Closed</span></td>
+                                    <td>2024-03-20</td>
+                                    <td>
+                                        <button class="btn btn-outline" onclick="location.href='../qa/create.html'"
+                                            aria-label="View NCR 2024-006 details">
+                                            <i class="fas fa-eye" aria-hidden="true"></i> View
+                                        </button>
+                                        <button class="btn btn-outline" onclick="downloadPDF('2024-006')"
+                                            aria-label="Download PDF for NCR 2024-006">
+                                            <i class="fas fa-file-pdf" aria-hidden="true"></i> PDF
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr role="row" data-status="closed">
+                                    <td><strong>2024-009</strong></td>
+                                    <td>Gasket Solutions Ltd.</td>
+                                    <td>Gasket G-200 (SAP: 77777)</td>
+                                    <td><span class="status-badge status-closed">Closed</span></td>
+                                    <td>2024-05-25</td>
+                                    <td>
+                                        <button class="btn btn-outline" onclick="location.href='../qa/create.html'"
+                                            aria-label="View NCR 2024-009 details">
+                                            <i class="fas fa-eye" aria-hidden="true"></i> View
+                                        </button>
+                                        <button class="btn btn-outline" onclick="downloadPDF('2024-009')"
+                                            aria-label="Download PDF for NCR 2024-009">
+                                            <i class="fas fa-file-pdf" aria-hidden="true"></i> PDF
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr role="row" data-status="closed">
+                                    <td><strong>2024-011</strong></td>
+                                    <td>Electrical Systems Ltd.</td>
+                                    <td>Control Panel CP-500 (SAP: 99999)</td>
+                                    <td><span class="status-badge status-closed">Closed</span></td>
+                                    <td>2024-06-28</td>
+                                    <td>
+                                        <button class="btn btn-outline" onclick="location.href='../qa/create.html'"
+                                            aria-label="View NCR 2024-011 details">
+                                            <i class="fas fa-eye" aria-hidden="true"></i> View
+                                        </button>
+                                        <button class="btn btn-outline" onclick="downloadPDF('2024-011')"
+                                            aria-label="Download PDF for NCR 2024-011">
+                                            <i class="fas fa-file-pdf" aria-hidden="true"></i> PDF
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr role="row" data-status="closed">
+                                    <td><strong>2024-014</strong></td>
+                                    <td>Metal Works Corp.</td>
+                                    <td>Pipe Fitting PF-215 (SAP: 30303)</td>
+                                    <td><span class="status-badge status-closed">Closed</span></td>
+                                    <td>2024-08-14</td>
+                                    <td>
+                                        <button class="btn btn-outline" onclick="location.href='../qa/create.html'"
+                                            aria-label="View NCR 2024-014 details">
+                                            <i class="fas fa-eye" aria-hidden="true"></i> View
+                                        </button>
+                                        <button class="btn btn-outline" onclick="downloadPDF('2024-014')"
+                                            aria-label="Download PDF for NCR 2024-014">
+                                            <i class="fas fa-file-pdf" aria-hidden="true"></i> PDF
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr role="row" data-status="closed">
+                                    <td><strong>2024-016</strong></td>
+                                    <td>Steel Components Corp.</td>
+                                    <td>Steel Plate SP-400 (SAP: 50505)</td>
+                                    <td><span class="status-badge status-closed">Closed</span></td>
+                                    <td>2024-09-19</td>
+                                    <td>
+                                        <button class="btn btn-outline" onclick="location.href='../qa/create.html'"
+                                            aria-label="View NCR 2024-016 details">
+                                            <i class="fas fa-eye" aria-hidden="true"></i> View
+                                        </button>
+                                        <button class="btn btn-outline" onclick="downloadPDF('2024-016')"
+                                            aria-label="Download PDF for NCR 2024-016">
+                                            <i class="fas fa-file-pdf" aria-hidden="true"></i> PDF
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination Controls -->
+                    <div class="pagination-container">
+                        <div class="pagination-controls">
+                            <button class="btn btn-outline" id="prev-page" onclick="changePage(-1)" disabled>
+                                <i class="fas fa-chevron-left" aria-hidden="true"></i> Previous
+                            </button>
+                            <div class="page-numbers" id="page-numbers">
+                                <button class="page-btn active" onclick="goToPage(1)">1</button>
+                                <button class="page-btn" onclick="goToPage(2)">2</button>
+                                <button class="page-btn" onclick="goToPage(3)">3</button>
+                            </div>
+                            <button class="btn btn-outline" id="next-page" onclick="changePage(1)">
+                                Next <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="pagination-options">
+                            <label for="items-per-page" class="pagination-label">Items per page:</label>
+                            <select id="items-per-page" class="form-control" onchange="changeItemsPerPage(this.value)"
+                                aria-label="Select number of items to display per page">
+                                <option value="3" selected>3</option>
+                                <option value="5">5</option>
+                                <option value="10">10</option>
+                                <option value="15">15</option>
+                                <option value="20">20</option>
+                            </select>
+                        </div>
+                        <div class="pagination-info">
+                            <span id="pagination-info">Showing 1-3 of 15 NCRs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../scripts/main.js"></script>
+    <script>
+        // Check for completed Operations NCR number and show notification
+        document.addEventListener('DOMContentLoaded', function() {
+            const completedNCRNumber = sessionStorage.getItem('completedOperationsNCRNumber');
+            if (completedNCRNumber) {
+                // Clear the sessionStorage
+                sessionStorage.removeItem('completedOperationsNCRNumber');
+                // Show success notification
+                if (typeof showNotification === 'function') {
+                    showNotification(`Operations portion completed successfully for NCR ${completedNCRNumber}`, 'success');
+                }
+            }
+        });
+
+        // Helper function to update pagination info for Operations Manager review filter
+        function updatePaginationInfoForOpReview(totalVisible) {
+            const paginationInfo = document.getElementById('pagination-info');
+            if (!paginationInfo) return;
+
+            // Get current page and items per page from global variables or defaults
+            const currentPage = window.currentPage || 1;
+            const itemsPerPage = parseInt(document.getElementById('items-per-page')?.value || 3);
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = Math.min(startIndex + itemsPerPage, totalVisible);
+            const actualStart = totalVisible > 0 ? startIndex + 1 : 0;
+
+            paginationInfo.textContent = `Showing ${actualStart}-${endIndex} of ${totalVisible} NCRs`;
+        }
+
+        // Filter NCRs by Operations Manager review requirement - Define immediately
+        window.filterByOpReview = function () {
+            const checkbox = document.getElementById('op-review-checkbox');
+            if (!checkbox) return;
+
+            // Get all Active NCR rows
+            const tableRows = document.querySelectorAll('#ncr-table-body tr[role="row"][data-status="active"]');
+
+            if (tableRows.length === 0) return;
+
+            let visibleCount = 0;
+
+            // First, filter the rows and count visible ones
+            const visibleRows = [];
+            tableRows.forEach((row) => {
+                const needsReview = row.getAttribute('data-needs-op-review') === 'true';
+
+                if (checkbox.checked) {
+                    // Show only NCRs that need Operations Manager review
+                    if (needsReview) {
+                        visibleRows.push(row);
+                        row.style.setProperty('display', '', 'important');
+                        row.style.setProperty('visibility', 'visible', 'important');
+                        row.removeAttribute('hidden');
+                    } else {
+                        row.style.setProperty('display', 'none', 'important');
+                        row.style.setProperty('visibility', 'hidden', 'important');
+                    }
+                } else {
+                    // Show all Active NCRs (restore visibility for all active rows)
+                    visibleRows.push(row);
+                    row.style.setProperty('display', '', 'important');
+                    row.style.setProperty('visibility', 'visible', 'important');
+                    row.removeAttribute('hidden');
+                }
+            });
+
+            visibleCount = visibleRows.length;
+
+            // Update pagination info text
+            updatePaginationInfoForOpReview(visibleCount);
+
+            // Update pagination after filtering
+            if (window.updatePagination) {
+                window.updatePagination();
+            }
+
+            // Re-apply the filter after pagination updates (since updatePagination might reset display)
+            if (checkbox.checked) {
+                setTimeout(() => {
+                    tableRows.forEach((row) => {
+                        const needsReview = row.getAttribute('data-needs-op-review') === 'true';
+                        if (!needsReview) {
+                            row.style.setProperty('display', 'none', 'important');
+                            row.style.setProperty('visibility', 'hidden', 'important');
+                        }
+                    });
+                    updatePaginationInfoForOpReview(visibleCount);
+                }, 50);
+            }
+
+            // Announce to screen reader
+            if (window.announceToScreenReader) {
+                const message = checkbox.checked
+                    ? `Filtered to show ${visibleCount} NCRs ready for Operations Manager review`
+                    : `Showing all ${visibleCount} Active NCRs`;
+                window.announceToScreenReader(message);
+            }
+        };
+
+        // Wait for scripts to load and override filterNCRsByStatus
+        function setupOpReviewFilter() {
+            // Override filterNCRsByStatus to show/hide Operations Manager review checkbox
+            if (window.filterNCRsByStatus) {
+                const originalFilterNCRsByStatus = window.filterNCRsByStatus;
+                window.filterNCRsByStatus = function (status) {
+                    // Clear checkbox filter when switching away from Active
+                    const opReviewCheckbox = document.getElementById('op-review-checkbox');
+                    const wasCheckboxChecked = opReviewCheckbox && opReviewCheckbox.checked && status !== 'active';
+
+                    if (wasCheckboxChecked) {
+                        // First, restore visibility by overriding !important styles
+                        const tableRows = document.querySelectorAll('#ncr-table-body tr[role="row"][data-status="active"]');
+                        tableRows.forEach((row) => {
+                            const needsReview = row.getAttribute('data-needs-op-review') === 'true';
+                            // Restore visibility for rows that don't need review (they were hidden with !important)
+                            if (!needsReview) {
+                                // Override !important by setting display to empty with !important
+                                row.style.setProperty('display', '', 'important');
+                                row.style.setProperty('visibility', 'visible', 'important');
+                            }
+                        });
+                        // Uncheck the checkbox
+                        opReviewCheckbox.checked = false;
+                    }
+
+                    // Now run the original filter function
+                    originalFilterNCRsByStatus(status);
+
+                    // Update filter label specifically for Operations Manager dashboard
+                    if (status === 'active') {
+                        const currentFilterElement = document.getElementById('current-filter');
+                        if (currentFilterElement) {
+                            currentFilterElement.textContent = 'NCRs requiring Operations action';
+                        }
+                        if (window.announceToScreenReader) {
+                            const activeCount = document.querySelectorAll('#ncr-table-body tr[role="row"][data-status="active"]').length;
+                            window.announceToScreenReader(`Filtered to show ${activeCount} NCRs requiring Operations action`);
+                        }
+                    }
+
+                    // After the original filter runs, remove !important styles from active rows
+                    // so they can be properly controlled by pagination and normal filtering
+                    if (wasCheckboxChecked) {
+                        // Use requestAnimationFrame to ensure this runs after all filter updates
+                        requestAnimationFrame(() => {
+                            const tableRows = document.querySelectorAll('#ncr-table-body tr[role="row"][data-status="active"]');
+                            tableRows.forEach((row) => {
+                                const needsReview = row.getAttribute('data-needs-op-review') === 'true';
+                                if (!needsReview) {
+                                    // Remove inline style properties entirely
+                                    // This allows the filter's display settings and pagination to work properly
+                                    row.style.removeProperty('display');
+                                    row.style.removeProperty('visibility');
+                                }
+                            });
+                        });
+                    }
+
+                    // Update checkbox visibility after filtering
+                    updateOpReviewFilterVisibility(status);
+                };
+            } else {
+                // If function doesn't exist yet, try again after a short delay
+                setTimeout(setupOpReviewFilter, 100);
+            }
+        }
+
+        // Update Operations Manager review filter visibility
+        function updateOpReviewFilterVisibility(status) {
+            const opReviewFilter = document.getElementById('op-review-filter');
+            const opReviewCheckbox = document.getElementById('op-review-checkbox');
+
+            if (status === 'active' && opReviewFilter) {
+                opReviewFilter.style.display = 'block';
+                // Apply filter if checkbox is already checked
+                if (opReviewCheckbox && opReviewCheckbox.checked) {
+                    window.filterByOpReview();
+                }
+            } else {
+                // Hide the checkbox filter container
+                if (opReviewFilter) {
+                    opReviewFilter.style.display = 'none';
+                }
+            }
+        }
+
+        // Initialize when DOM is ready
+        function initializeDefaultFilter() {
+            if (window.filterNCRsByStatus) {
+                filterNCRsByStatus('active');
+            } else {
+                // Wait for filterNCRsByStatus to be available
+                setTimeout(initializeDefaultFilter, 100);
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function () {
+                setupOpReviewFilter();
+                // Set default filter to "NCRs requiring Operations action"
+                initializeDefaultFilter();
+            });
+        } else {
+            setupOpReviewFilter();
+            // Set default filter to "NCRs requiring Operations action"
+            initializeDefaultFilter();
+        }
+
+        // Also add event listener directly to checkbox as backup
+        document.addEventListener('DOMContentLoaded', function () {
+            const checkbox = document.getElementById('op-review-checkbox');
+            if (checkbox) {
+                checkbox.addEventListener('change', function () {
+                    window.filterByOpReview();
+                });
+            }
+
+            // Override pagination functions to respect Operations Manager review filter
+            if (window.showPage) {
+                const originalShowPage = window.showPage;
+                window.showPage = function (pageNumber) {
+                    originalShowPage(pageNumber);
+                    // Re-apply Operations Manager review filter if active
+                    const opCheckbox = document.getElementById('op-review-checkbox');
+                    if (opCheckbox && opCheckbox.checked) {
+                        setTimeout(() => {
+                            const tableRows = document.querySelectorAll('#ncr-table-body tr[role="row"][data-status="active"]');
+                            tableRows.forEach((row) => {
+                                const needsReview = row.getAttribute('data-needs-op-review') === 'true';
+                                if (!needsReview) {
+                                    row.style.setProperty('display', 'none', 'important');
+                                    row.style.setProperty('visibility', 'hidden', 'important');
+                                }
+                            });
+                            // Update pagination info with correct count (8 NCRs)
+                            updatePaginationInfoForOpReview(8);
+                        }, 50);
+                    }
+                };
+            }
+
+            if (window.updatePaginationInfo) {
+                const originalUpdatePaginationInfo = window.updatePaginationInfo;
+                window.updatePaginationInfo = function (totalItems, startIndex, endIndex) {
+                    const opCheckbox = document.getElementById('op-review-checkbox');
+                    if (opCheckbox && opCheckbox.checked) {
+                        // Count only rows that need review (8 NCRs)
+                        const visibleCount = 8;
+                        updatePaginationInfoForOpReview(visibleCount);
+                    } else {
+                        originalUpdatePaginationInfo(totalItems, startIndex, endIndex);
+                    }
+                };
+            }
+
+            // Check for NCR closed notification on page load
+            const urlParams = new URLSearchParams(window.location.search);
+            const ncrClosed = urlParams.get('ncrClosed');
+            if (ncrClosed && typeof showNotification === 'function') {
+                // Show success notification
+                showNotification(`NCR ${ncrClosed} has been successfully closed.`, 'success');
+
+                // Clean up URL parameter without page reload
+                const newUrl = window.location.pathname + (window.location.search.replace(/[?&]ncrClosed=[^&]*/, '').replace(/^\?/, '') || '');
+                window.history.replaceState({}, '', newUrl);
+            }
+        });
+    </script>
+</body>
+
+</html>

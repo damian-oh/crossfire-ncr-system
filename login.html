@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - CrossFire NCR System</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Login page specific styles */
+        .login-container {
+            min-height: calc(100vh - 200px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .login-card {
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-header h2 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .login-header p {
+            color: var(--medium-gray);
+            font-size: 0.9rem;
+        }
+
+        .login-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .login-form .form-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .login-form .form-label i {
+            color: var(--secondary-color);
+        }
+
+        .login-form .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .login-form .form-control:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(88, 151, 201, 0.1);
+        }
+
+        .login-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .login-actions .btn {
+            width: 100%;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+        }
+
+        /* Role Selection Modal */
+        .role-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .role-modal.show {
+            display: flex;
+        }
+
+        .role-modal-content {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: var(--shadow-lg);
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .role-modal-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .role-modal-header h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .role-modal-header p {
+            color: var(--medium-gray);
+            font-size: 0.9rem;
+        }
+
+        .role-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .role-option {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--dark-gray);
+        }
+
+        .role-option:hover {
+            border-color: var(--secondary-color);
+            background: rgba(88, 151, 201, 0.05);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .role-option i {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            width: 40px;
+            text-align: center;
+        }
+
+        .role-option-content {
+            flex: 1;
+        }
+
+        .role-option-title {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.25rem;
+        }
+
+        .role-option-desc {
+            font-size: 0.875rem;
+            color: var(--medium-gray);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .login-container {
+                padding: 1rem;
+            }
+
+            .login-card {
+                max-width: 100%;
+            }
+
+            .role-modal-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" role="banner">
+        <h1>
+            <div class="logo" aria-label="CrossFire Logo">
+                <img src="assets/logo/crossfire-logo.PNG" alt="CrossFire Logo">
+            </div>
+            CrossFire NCR System
+        </h1>
+    </header>
+
+    <!-- Main Content -->
+    <main class="login-container" role="main">
+        <div class="card login-card">
+            <div class="card-body">
+                <div class="login-header">
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to access the NCR System</p>
+                </div>
+                
+                <form class="login-form" onsubmit="event.preventDefault(); showRoleSelection(); return false;">
+                    <div class="form-group">
+                        <label for="username" class="form-label">
+                            <i class="fas fa-user" aria-hidden="true"></i>
+                            Username
+                        </label>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            name="username" 
+                            class="form-control" 
+                            placeholder="Enter your username"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="form-label">
+                            <i class="fas fa-lock" aria-hidden="true"></i>
+                            Password
+                        </label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-control" 
+                            placeholder="Enter your password"
+                            required
+                        />
+                    </div>
+
+                    <div class="login-actions">
+                        <button type="button" class="btn btn-primary" onclick="showRoleSelection()">
+                            <i class="fas fa-sign-in-alt" aria-hidden="true"></i>
+                            Sign In
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Role Selection Modal -->
+    <div id="roleModal" class="role-modal" onclick="closeRoleModal(event)">
+        <div class="role-modal-content" onclick="event.stopPropagation()">
+            <div class="role-modal-header">
+                <h3>Select Your Role</h3>
+                <p>Choose how you want to sign in</p>
+            </div>
+            <div class="role-options">
+                <a href="qa/index.html" class="role-option">
+                    <i class="fas fa-clipboard-check" aria-hidden="true"></i>
+                    <div class="role-option-content">
+                        <div class="role-option-title">Sign in as a Quality Inspector</div>
+                        <div class="role-option-desc">Access quality management and NCR creation</div>
+                    </div>
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </a>
+                <a href="eg/index.html" class="role-option">
+                    <i class="fas fa-cogs" aria-hidden="true"></i>
+                    <div class="role-option-content">
+                        <div class="role-option-title">Sign in as an Engineering Manager</div>
+                        <div class="role-option-desc">Review and manage engineering approvals</div>
+                    </div>
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </a>
+                <a href="op/index.html" class="role-option">
+                    <i class="fas fa-tasks" aria-hidden="true"></i>
+                    <div class="role-option-content">
+                        <div class="role-option-title">Sign in as an Operations Manager</div>
+                        <div class="role-option-desc">Manage operations actions and NCR reviews</div>
+                    </div>
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showRoleSelection() {
+            const modal = document.getElementById('roleModal');
+            if (modal) {
+                modal.classList.add('show');
+            }
+        }
+
+        function closeRoleModal(event) {
+            // Close modal when clicking outside the content
+            if (event.target.id === 'roleModal') {
+                const modal = document.getElementById('roleModal');
+                if (modal) {
+                    modal.classList.remove('show');
+                }
+            }
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modal = document.getElementById('roleModal');
+                if (modal && modal.classList.contains('show')) {
+                    modal.classList.remove('show');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

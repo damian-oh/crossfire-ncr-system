@@ -1,0 +1,549 @@
+<!-- This is a backup page: currently not used -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrossFire NCR System - Quality Inspector Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" role="banner">
+        <h1>
+            <div class="logo" aria-label="CrossFire Logo">
+                <img src="assets/logo/crossfire-logo.PNG" alt="CrossFire Logo">
+            </div>
+            CrossFire NCR System
+        </h1>
+        <div class="user-info">
+            <span class="user-role">Admin</span>
+            <span class="user-name">Some Name</span>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+        <ul class="nav-list">
+            <li class="nav-item">
+                <a href="qa_index.html" class="nav-link active" aria-current="page">
+                    <i class="fas fa-tachometer-alt" aria-hidden="true"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="qa_create.html" class="nav-link">
+                    <i class="fas fa-plus-circle" aria-hidden="true"></i>
+                    <span>Create NCR</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="qa_communications.html" class="nav-link">
+                    <i class="fas fa-comments" aria-hidden="true"></i>
+                    <span>Communications</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="qa_reports.html" class="nav-link">
+                    <i class="fas fa-chart-bar" aria-hidden="true"></i>
+                    <span>Reports</span>
+                </a>
+            </li>
+        </ul>
+        <div class="nav-logout">
+            <a href="login.html" class="nav-logout-btn" aria-label="Logout">
+                <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content" class="container" role="main">
+        <!-- Welcome Section (simplified) -->
+        <div class="welcome-header">
+            <h2 class="welcome-title" style="display: inline-flex; align-items: center; gap: 0.5rem; margin: 0;">
+                Welcome, Quality Inspector
+                <span class="help-icon" data-tooltip="Manage Non-Conforming Reports efficiently. Create new NCRs, track existing ones, and collaborate with Engineering and Operations teams." aria-label="Help" tabindex="0">
+                    <i class="fas fa-question-circle"></i>
+                </span>
+            </h2>
+        </div>
+
+        <!-- Notifications -->
+        <div class="card notifications-card">
+            <div class="card-header">
+                <h3 class="card-title">Recent Notifications</h3>
+                <div class="notification-actions">
+                    <button class="btn btn-outline" onclick="showAllNotifications()">
+                        <i class="fas fa-eye"></i> Show All
+                    </button>
+                    <button class="btn btn-outline" onclick="markAllNotificationsRead()">
+                        <i class="fas fa-bell"></i> Mark All Read
+                    </button>
+                </div>
+            </div>
+            <div class="card-body" id="notifications-container">
+                <div class="notification notification-info" data-notification-id="ncr-001">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <strong>NCR-2024-001</strong> requires your review. Manufacturing team has provided additional evidence.
+                    </div>
+                    <button class="notification-close" onclick="closeNotification('ncr-001')" aria-label="Close notification">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="notification notification-warning" data-notification-id="ncr-003">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div>
+                        <strong>NCR-2024-005</strong> is approaching deadline. Please expedite review process.
+                    </div>
+                    <button class="notification-close" onclick="closeNotification('ncr-003')" aria-label="Close notification">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="notification notification-success" data-notification-id="ncr-002">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <strong>NCR-2024-002</strong> has been completed by Engineering Manager.
+                    </div>
+                    <button class="notification-close" onclick="closeNotification('ncr-002')" aria-label="Close notification">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="no-notifications-message" id="no-notifications-message" style="display: none;">
+                    <i class="fas fa-bell-slash"></i>
+                    <div>No notifications</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NCR Statistics & List -->
+        <div class="card stats-card">
+            <div class="card-header">
+                <h3 class="card-title">NCR Statistics & List</h3>
+                <div class="d-flex gap-2 align-items-center" style="flex-wrap: wrap;">
+                    <button class="btn btn-primary" onclick="location.href='qa_create.html'" aria-label="Create new NCR">
+                        <i class="fas fa-plus" aria-hidden="true"></i> Create New NCR
+                    </button>
+                    <button class="btn btn-outline" onclick="clearFilter()" aria-label="Clear filter">
+                        <i class="fas fa-times" aria-hidden="true"></i> Clear
+                    </button>
+                    <button class="btn btn-outline export-btn" onclick="exportToExcel()" aria-label="Export to Excel">
+                        <i class="fas fa-file-excel" aria-hidden="true"></i> Export
+                    </button>
+                    <button class="btn btn-outline" id="ncr-list-toggle" onclick="toggleNCRList()" aria-expanded="true" aria-controls="ncr-list-content" aria-label="Collapse NCR list">
+                        <i class="fas fa-chevron-up" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div id="ncr-list-content" class="collapsible show">
+                <!-- Interactive Statistics -->
+                <div class="stats-container">
+                    <div class="stat-item clickable-stat active" onclick="filterNCRsByStatus('')" data-status="">
+                        <div class="stat-number" style="color: var(--primary-color);">20</div>
+                        <div class="stat-label">Total NCRs</div>
+                    </div>
+                    <div class="stat-item clickable-stat" onclick="filterNCRsByStatus('active')" data-status="active">
+                        <div class="stat-number" style="color: var(--warning-color);">10</div>
+                        <div class="stat-label">Active</div>
+                    </div>
+                    <div class="stat-item clickable-stat" onclick="filterNCRsByStatus('closed')" data-status="closed">
+                        <div class="stat-number" style="color: var(--success-color);">7</div>
+                        <div class="stat-label">Closed</div>
+                    </div>
+                    <div class="stat-item clickable-stat" onclick="filterNCRsByStatus('reinspection')" data-status="reinspection">
+                        <div class="stat-number" style="color: var(--info-color);">3</div>
+                        <div class="stat-label">NCRs requiring re-inspection</div>
+                    </div>
+                </div>
+
+                <!-- Filter Status Display -->
+                <div class="filter-status" id="filter-status" style="display: none;">
+                    <span class="filter-indicator">
+                        <i class="fas fa-filter"></i>
+                        Showing: <strong id="current-filter">All NCRs</strong>
+                        <button class="btn-clear-filter" onclick="clearFilter()" aria-label="Clear filter">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </span>
+                </div>
+
+                <!-- NCR List -->
+                <div class="table-responsive">
+                    <table class="table" role="table" aria-label="NCR List">
+                        <thead>
+                            <tr role="row">
+                                <th scope="col" role="columnheader" class="sortable" onclick="sortTable('ncr-number')" tabindex="0">
+                                    NCR Number
+                                    <span class="sort-indicator" id="sort-ncr-number">
+                                        <i class="fas fa-sort"></i>
+                                    </span>
+                                </th>
+                                <th scope="col" role="columnheader" class="sortable" onclick="sortTable('supplier-name')" tabindex="0">
+                                    Supplier Name
+                                    <span class="sort-indicator" id="sort-supplier-name">
+                                        <i class="fas fa-sort"></i>
+                                    </span>
+                                </th>
+                                <th scope="col" role="columnheader">Item Description</th>
+                                <th scope="col" role="columnheader">Status</th>
+                                <th scope="col" role="columnheader" class="sortable" onclick="sortTable('created-date')" tabindex="0">
+                                    Created Date
+                                    <span class="sort-indicator" id="sort-created-date">
+                                        <i class="fas fa-sort"></i>
+                                    </span>
+                                </th>
+                                <th scope="col" role="columnheader">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ncr-table-body">
+                            <!-- Page 1: Active NCRs (5) -->
+                            <tr role="row" data-status="active">
+                                <td><strong><a href="qa_edit.html?id=2024-001&created=2024-01-15" class="ncr-number-link">2024-001</a></strong></td>
+                                <td>Precision Valves Inc.</td>
+                                <td>Valve Assembly V-001 (SAP: 12345)</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td>2024-01-15</td>
+                                <td>
+                                    <button class="btn btn-secondary" onclick="location.href='qa_edit.html?id=2024-001&created=2024-01-15'" aria-label="Edit NCR 2024-001">
+                                        <i class="fas fa-edit" aria-hidden="true"></i> Edit
+                                    </button>
+                                    <button class="btn btn-outline" onclick="location.href='qa_create.html'" aria-label="View NCR 2024-001 details">
+                                        <i class="fas fa-eye" aria-hidden="true"></i> View
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr role="row" data-status="active">
+                                <td><strong><a href="qa_edit.html?id=2024-003&created=2024-02-08" class="ncr-number-link">2024-003</a></strong></td>
+                                <td>Gasket Solutions Ltd.</td>
+                                <td>Gasket G-150 (SAP: 54321)</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td>2024-02-08</td>
+                                <td>
+                                    <button class="btn btn-secondary" onclick="location.href='qa_edit.html?id=2024-003&created=2024-02-08'" aria-label="Edit NCR 2024-003">
+                                        <i class="fas fa-edit" aria-hidden="true"></i> Edit
+                                    </button>
+                                    <button class="btn btn-outline" onclick="location.href='qa_create.html'" aria-label="View NCR 2024-003 details">
+                                        <i class="fas fa-eye" aria-hidden="true"></i> View
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr role="row" data-status="active">
+                                <td><strong><a href="qa_edit.html?id=2024-005&created=2024-03-05" class="ncr-number-link">2024-005</a></strong></td>
+                                <td>Electrical Systems Ltd.</td>
+                                <td>Control Panel CP-400 (SAP: 33333)</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td>2024-03-05</td>
+                                <td>
+                                    <button class="btn btn-secondary" onclick="location.href='qa_edit.html?id=2024-005&created=2024-03-05'" aria-label="Edit NCR 2024-005">
+                                        <i class="fas fa-edit" aria-hidden="true"></i> Edit
+                                    </button>
+                                    <button class="btn btn-outline" onclick="location.href='qa_create.html'" aria-label="View NCR 2024-005 details">
+                                        <i class="fas fa-eye" aria-hidden="true"></i> View
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr role="row" data-status="active">
+                                <td><strong><a href="qa_edit.html?id=2024-007&created=2024-04-12" class="ncr-number-link">2024-007</a></strong></td>
+                                <td>Precision Valves Inc.</td>
+                                <td>Valve Assembly V-002 (SAP: 55555)</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td>2024-04-12</td>
+                                <td>
+                                    <button class="btn btn-secondary" onclick="location.href='qa_edit.html?id=2024-007&created=2024-04-12'" aria-label="Edit NCR 2024-007">
+                                        <i class="fas fa-edit" aria-hidden="true"></i> Edit
+                                    </button>
+                                    <button class="btn btn-outline" onclick="location.href='qa_create.html'" aria-label="View NCR 2024-007 details">
+                                        <i class="fas fa-eye" aria-hidden="true"></i> View
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr role="row" data-status="active">
+                                <td><strong><a href="qa_edit.html?id=2024-008&created=2024-05-03" class="ncr-number-link">2024-008</a></strong></td>
+                                <td>Metal Works Corp.</td>
+                                <td>Pipe Fitting PF-210 (SAP: 66666)</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td>2024-05-03</td>
+                                <td>
+                                    <button class="btn btn-secondary" onclick="location.href='qa_edit.html?id=2024-008&created=2024-05-03'" aria-label="Edit NCR 2024-008">
+                                        <i class="fas fa-edit" aria-hidden="true"></i> Edit
+                                    </button>
+                                    <button class="btn btn-outline" onclick="location.href='qa_create.html'" aria-label="View NCR 2024-008 details">
+                                        <i class="fas fa-eye" aria-hidden="true"></i> View
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr role="row" data-status="active">
+                                <td><strong><a href="qa_edit.html?id=2024-010&created=2024-06-10" class="ncr-number-link">2024-010</a></strong></td>
+                                <td>Steel Components Corp.</td>
+                                <td>Steel Plate SP-300 (SAP: 88888)</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td>2024-06-10</td>
+                                <td>
+                                    <button class="btn btn-secondary" onclick="location.href='qa_edit.html?id=2024-010&created=2024-06-10'" aria-label="Edit NCR 2024-010">
+                                        <i class="fas fa-edit" aria-hidden="true"></i> Edit
+                                    </button>
+                                    <button class="btn btn-outline" onclick="location.href='qa_create.html'" aria-label="View NCR 2024-010 details">
+                                        <i class="fas fa-eye" aria-hidden="true"></i> View
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr role="row" data-status="active">
+                                <td><strong><a href="qa_edit.html?id=2024-012&created=2024-07-15" class="ncr-number-link">2024-012</a></strong></td>
+                                <td>Hydraulic Systems Inc.</td>
+                                <td>Hydraulic Pump HP-600 (SAP: 10101)</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td>2024-07-15</td>
+                                <td>
+                                    <button class="btn btn-secondary" onclick="location.href='qa_edit.html?id=2024-012&created=2024-07-15'" aria-label="Edit NCR 2024-012">
+                                        <i class="fas fa-edit" aria-hidden="true"></i> Edit
+                                    </button>
+                                    <button class="btn btn-outline" onclick="location.href='qa_create.html'" aria-label="View NCR 2024-012 details">
+                                        <i class="fas fa-eye" aria-hidden="true"></i> View
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr role="row" data-status="active">
+                                <td><strong><a href="qa_edit.html?id=2024-013&created=2024-07-30" class="ncr-number-link">2024-013</a></strong></td>
+                                <td>Precision Valves Inc.</td>
+                                <td>Valve Assembly V-003 (SAP: 20202)</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td>2024-07-30</td>
+                                <td>
+                                    <button class="btn btn-secondary" onclick="location.href='qa_edit.html?id=2024-013&created=2024-07-30'" aria-label="Edit NCR 2024-013">
+                                        <i class="fas fa-edit" aria-hidden="true"></i> Edit
+                                    </button>
+                                    <button class="btn btn-outline" onclick="location.href='qa_create.html'" aria-label="View NCR 2024-013 details">
+                                        <i class="fas fa-eye" aria-hidden="true"></i> View
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr role="row" data-status="active">
+                                <td><strong><a href="qa_edit.html?id=2024-015&created=2024-09-05" class="ncr-number-link">2024-015</a></strong></td>
+                                <td>Gasket Solutions Ltd.</td>
+                                <td>Gasket G-250 (SAP: 40404)</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td>2024-09-05</td>
+                                <td>
+                                    <button class="btn btn-secondary" onclick="location.href='qa_edit.html?id=2024-015&created=2024-09-05'" aria-label="Edit NCR 2024-015">
+                                        <i class="fas fa-edit" aria-hidden="true"></i> Edit
+                                    </button>
+                                    <button class="btn btn-outline" onclick="location.href='qa_create.html'" aria-label="View NCR 2024-015 details">
+                                        <i class="fas fa-eye" aria-hidden="true"></i> View
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr role="row" data-status="active">
+                                <td><strong><a href="qa_edit.html?id=2024-019&created=2024-11-22" class="ncr-number-link">2024-019</a></strong></td>
+                                <td>Precision Valves Inc.</td>
+                                <td>Valve Assembly V-004 (SAP: 80808)</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td>2024-11-22</td>
+                                <td>
+                                    <button class="btn btn-secondary" onclick="location.href='qa_edit.html?id=2024-019&created=2024-11-22'" aria-label="Edit NCR 2024-019">
+                                        <i class="fas fa-edit" aria-hidden="true"></i> Edit
+                                    </button>
+                                    <button class="btn btn-outline" onclick="location.href='qa_create.html'" aria-label="View NCR 2024-019 details">
+                                        <i class="fas fa-eye" aria-hidden="true"></i> View
+                                    </button>
+                                </td>
+                            </tr>
+                            
+                            <!-- Page 2: Closed NCRs (7) -->
+                            <tr role="row" data-status="closed">
+                                <td><strong>2024-002</strong></td>
+                                <td>Metal Works Corp.</td>
+                                <td>Pipe Fitting PF-205 (SAP: 67890)</td>
+                                <td><span class="status-badge status-closed">Closed</span></td>
+                                <td>2024-01-22</td>
+                                <td>
+                                    <button class="btn btn-outline" onclick="location.href='qa_create.html'" aria-label="View NCR 2024-002 details">
+                                        <i class="fas fa-eye" aria-hidden="true"></i> View
+                                    </button>
+                                    <button class="btn btn-outline" onclick="downloadPDF('2024-002')" aria-label="Download PDF for NCR 2024-002">
+                                        <i class="fas fa-file-pdf" aria-hidden="true"></i> PDF
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr role="row" data-status="closed">
+                                <td><strong>2024-004</strong></td>
+                                <td>Steel Components Corp.</td>
+                                <td>Steel Plate SP-200 (SAP: 11111)</td>
+                                <td><span class="status-badge status-closed">Closed</span></td>
+                                <td>2024-02-18</td>
+                                <td>
+                                    <button class="btn btn-outline" onclick="location.href='qa_create.html'" aria-label="View NCR 2024-004 details">
+                                        <i class="fas fa-eye" aria-hidden="true"></i> View
+                                    </button>
+                                    <button class="btn btn-outline" onclick="downloadPDF('2024-004')" aria-label="Download PDF for NCR 2024-004">
+                                        <i class="fas fa-file-pdf" aria-hidden="true"></i> PDF
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr role="row" data-status="closed">
+                                <td><strong>2024-006</strong></td>
+                                <td>Hydraulic Systems Inc.</td>
+                                <td>Hydraulic Cylinder HC-500 (SAP: 44444)</td>
+                                <td><span class="status-badge status-closed">Closed</span></td>
+                                <td>2024-03-20</td>
+                                <td>
+                                    <button class="btn btn-outline" onclick="location.href='qa_create.html'" aria-label="View NCR 2024-006 details">
+                                        <i class="fas fa-eye" aria-hidden="true"></i> View
+                                    </button>
+                                    <button class="btn btn-outline" onclick="downloadPDF('2024-006')" aria-label="Download PDF for NCR 2024-006">
+                                        <i class="fas fa-file-pdf" aria-hidden="true"></i> PDF
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr role="row" data-status="closed">
+                                <td><strong>2024-009</strong></td>
+                                <td>Gasket Solutions Ltd.</td>
+                                <td>Gasket G-200 (SAP: 77777)</td>
+                                <td><span class="status-badge status-closed">Closed</span></td>
+                                <td>2024-05-25</td>
+                                <td>
+                                    <button class="btn btn-outline" onclick="location.href='qa_create.html'" aria-label="View NCR 2024-009 details">
+                                        <i class="fas fa-eye" aria-hidden="true"></i> View
+                                    </button>
+                                    <button class="btn btn-outline" onclick="downloadPDF('2024-009')" aria-label="Download PDF for NCR 2024-009">
+                                        <i class="fas fa-file-pdf" aria-hidden="true"></i> PDF
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr role="row" data-status="closed">
+                                <td><strong>2024-011</strong></td>
+                                <td>Electrical Systems Ltd.</td>
+                                <td>Control Panel CP-500 (SAP: 99999)</td>
+                                <td><span class="status-badge status-closed">Closed</span></td>
+                                <td>2024-06-28</td>
+                                <td>
+                                    <button class="btn btn-outline" onclick="location.href='qa_create.html'" aria-label="View NCR 2024-011 details">
+                                        <i class="fas fa-eye" aria-hidden="true"></i> View
+                                    </button>
+                                    <button class="btn btn-outline" onclick="downloadPDF('2024-011')" aria-label="Download PDF for NCR 2024-011">
+                                        <i class="fas fa-file-pdf" aria-hidden="true"></i> PDF
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr role="row" data-status="closed">
+                                <td><strong>2024-014</strong></td>
+                                <td>Metal Works Corp.</td>
+                                <td>Pipe Fitting PF-215 (SAP: 30303)</td>
+                                <td><span class="status-badge status-closed">Closed</span></td>
+                                <td>2024-08-14</td>
+                                <td>
+                                    <button class="btn btn-outline" onclick="location.href='qa_create.html'" aria-label="View NCR 2024-014 details">
+                                        <i class="fas fa-eye" aria-hidden="true"></i> View
+                                    </button>
+                                    <button class="btn btn-outline" onclick="downloadPDF('2024-014')" aria-label="Download PDF for NCR 2024-014">
+                                        <i class="fas fa-file-pdf" aria-hidden="true"></i> PDF
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr role="row" data-status="closed">
+                                <td><strong>2024-016</strong></td>
+                                <td>Steel Components Corp.</td>
+                                <td>Steel Plate SP-400 (SAP: 50505)</td>
+                                <td><span class="status-badge status-closed">Closed</span></td>
+                                <td>2024-09-19</td>
+                                <td>
+                                    <button class="btn btn-outline" onclick="location.href='qa_create.html'" aria-label="View NCR 2024-016 details">
+                                        <i class="fas fa-eye" aria-hidden="true"></i> View
+                                    </button>
+                                    <button class="btn btn-outline" onclick="downloadPDF('2024-016')" aria-label="Download PDF for NCR 2024-016">
+                                        <i class="fas fa-file-pdf" aria-hidden="true"></i> PDF
+                                    </button>
+                                </td>
+                            </tr>
+                            
+                            <!-- Page 3: NCRs requiring re-inspection (3) -->
+                            <tr role="row" data-status="reinspection">
+                                <td><strong><a href="qa_edit.html?id=2024-017&created=2024-10-11&reinspection=1" class="ncr-number-link">2024-017</a></strong></td>
+                                <td>Electrical Systems Ltd.</td>
+                                <td>Control Panel CP-600 (SAP: 60606)</td>
+                                <td><span class="status-badge status-reinsp">Re-Insp</span></td>
+                                <td>2024-10-11</td>
+                                <td>
+                                    <button class="btn btn-secondary" onclick="location.href='qa_edit.html?id=2024-017&created=2024-10-11&reinspection=1'" aria-label="Edit NCR 2024-017">
+                                        <i class="fas fa-edit" aria-hidden="true"></i> Edit
+                                    </button>
+                                    <button class="btn btn-primary" onclick="location.href='qa_create.html'" aria-label="Complete NCR 2024-017">
+                                        <i class="fas fa-paper-plane" aria-hidden="true"></i> Complete
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr role="row" data-status="reinspection">
+                                <td><strong><a href="qa_edit.html?id=2024-018&created=2024-11-07&reinspection=1" class="ncr-number-link">2024-018</a></strong></td>
+                                <td>Hydraulic Systems Inc.</td>
+                                <td>Hydraulic Motor HM-700 (SAP: 70707)</td>
+                                <td><span class="status-badge status-reinsp">Re-Insp</span></td>
+                                <td>2024-11-07</td>
+                                <td>
+                                    <button class="btn btn-secondary" onclick="location.href='qa_edit.html?id=2024-018&created=2024-11-07&reinspection=1'" aria-label="Edit NCR 2024-018">
+                                        <i class="fas fa-edit" aria-hidden="true"></i> Edit
+                                    </button>
+                                    <button class="btn btn-primary" onclick="location.href='qa_create.html'" aria-label="Complete NCR 2024-018">
+                                        <i class="fas fa-paper-plane" aria-hidden="true"></i> Complete
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr role="row" data-status="reinspection">
+                                <td><strong><a href="qa_edit.html?id=2024-020&created=2024-12-05&reinspection=1" class="ncr-number-link">2024-020</a></strong></td>
+                                <td>Metal Works Corp.</td>
+                                <td>Pipe Fitting PF-220 (SAP: 90909)</td>
+                                <td><span class="status-badge status-reinsp">Re-Insp</span></td>
+                                <td>2024-12-05</td>
+                                <td>
+                                    <button class="btn btn-secondary" onclick="location.href='qa_edit.html?id=2024-020&created=2024-12-05&reinspection=1'" aria-label="Edit NCR 2024-020">
+                                        <i class="fas fa-edit" aria-hidden="true"></i> Edit
+                                    </button>
+                                    <button class="btn btn-primary" onclick="location.href='qa_create.html'" aria-label="Complete NCR 2024-020">
+                                        <i class="fas fa-paper-plane" aria-hidden="true"></i> Complete
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Pagination Controls -->
+                <div class="pagination-container">
+                    <div class="pagination-controls">
+                        <button class="btn btn-outline" id="prev-page" onclick="changePage(-1)" disabled>
+                            <i class="fas fa-chevron-left" aria-hidden="true"></i> Previous
+                        </button>
+                        <div class="page-numbers" id="page-numbers">
+                            <button class="page-btn active" onclick="goToPage(1)">1</button>
+                            <button class="page-btn" onclick="goToPage(2)">2</button>
+                            <button class="page-btn" onclick="goToPage(3)">3</button>
+                        </div>
+                        <button class="btn btn-outline" id="next-page" onclick="changePage(1)">
+                            Next <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div class="pagination-options">
+                        <label for="items-per-page" class="pagination-label">Items per page:</label>
+                        <select id="items-per-page" class="form-control" onchange="changeItemsPerPage(this.value)" aria-label="Select number of items to display per page">
+                            <option value="3" selected>3</option>
+                            <option value="5">5</option>
+                            <option value="10">10</option>
+                            <option value="15">15</option>
+                            <option value="20">20</option>
+                        </select>
+                    </div>
+                    <div class="pagination-info">
+                        <span id="pagination-info">Showing 1-3 of 20 NCRs</span>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="scripts/main.js"></script>
+</body>
+</html>
