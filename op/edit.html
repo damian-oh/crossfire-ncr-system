@@ -7,90 +7,11 @@
     <title>Create NCR - CrossFire NCR System</title>
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        /* Make fieldset shrink-wrap tightly around radio buttons only - not the entire row */
-        /* Use grid layout to maintain 2x2 while allowing shrink-wrap */
-        fieldset[aria-labelledby="preliminary-decision"] {
-            width: fit-content !important;
-            max-width: fit-content !important;
-            display: inline-grid !important;
-            grid-template-columns: repeat(2, auto) !important;
-            gap: 1.25rem !important;
-            align-items: start !important;
-        }
-        
-        fieldset[aria-labelledby="preliminary-decision"].fieldset-invalid {
-            padding-right: 2.5rem !important;
-            width: fit-content !important;
-            max-width: fit-content !important;
-            display: inline-grid !important;
-            grid-template-columns: repeat(2, auto) !important;
-        }
-        
-        fieldset[aria-labelledby="preliminary-decision"].fieldset-invalid .field-warning-icon {
-            right: 0.5rem !important;
-        }
-        
-        /* Radio items in grid */
-        fieldset[aria-labelledby="preliminary-decision"] .prelim-radio-item {
-            display: flex !important;
-            align-items: center !important;
-            gap: 0.5rem !important;
-            white-space: nowrap !important;
-        }
-        
-        /* Ensure the group container doesn't expand */
-        .group:has(fieldset[aria-labelledby="preliminary-decision"]) {
-            width: fit-content !important;
-            display: inline-block !important;
-        }
-    </style>
 </head>
 
-<body>
-    <!-- Header -->
-    <header class="header" role="banner">
-        <h1>
-            <div class="logo" aria-label="CrossFire Logo">
-                <img src="../assets/logo/crossfire-logo.PNG" alt="CrossFire Logo">
-            </div>
-            CrossFire NCR System
-        </h1>
-        <div class="user-info">
-            <span class="user-role">Operations Manager</span>
-            <span class="user-name">Sarah Johnson</span>
-        </div>
-    </header>
-
-    <!-- Navigation -->
-    <nav class="nav" role="navigation" aria-label="Main navigation">
-        <ul class="nav-list">
-            <li class="nav-item">
-                <a href="index.html" class="nav-link">
-                    <i class="fas fa-tachometer-alt" aria-hidden="true"></i>
-                    <span>Dashboard</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="communications.html" class="nav-link">
-                    <i class="fas fa-comments" aria-hidden="true"></i>
-                    <span>Communications</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="reports.html" class="nav-link">
-                    <i class="fas fa-chart-bar" aria-hidden="true"></i>
-                    <span>Reports</span>
-                </a>
-            </li>
-        </ul>
-        <div class="nav-logout">
-            <a href="../login.html" class="nav-logout-btn" aria-label="Logout">
-                <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
-                <span>Logout</span>
-            </a>
-        </div>
-    </nav>
+<body data-role="op">
+    <div id="app-header"></div>
+    <div id="app-nav"></div>
 
     <!-- Main Content -->
     <main id="main-content" class="container" role="main">
@@ -103,15 +24,15 @@
                         <div class="ncr-meta-row" role="group" aria-label="NCR metadata">
                             <div class="meta-item">
                                 <span class="meta-label">NCR Number:</span>
-                                <span class="meta-value" id="ncr-number-display">—</span>
+                                <span class="meta-value" id="ncr-number-display">-</span>
                             </div>
                             <div class="meta-item">
                                 <span class="meta-label">Creation Date:</span>
-                                <span class="meta-value" id="ncr-creation-date">—</span>
+                                <span class="meta-value" id="ncr-creation-date">-</span>
                             </div>
                             <div class="meta-item">
                                 <span class="meta-label">Opening Date:</span>
-                                <span class="meta-value" id="ncr-opening-date">—</span>
+                                <span class="meta-value" id="ncr-opening-date">-</span>
                             </div>
                         </div>
                     </div>
@@ -121,96 +42,89 @@
 
         <!-- Quality Inspector Summary Section -->
         <div class="card">
-            <div class="card-header" style="padding: 0.75rem 1rem;">
-                <div class="d-flex" style="justify-content: space-between; align-items: center; width: 100%;">
-                    <h2 class="card-title" style="margin: 0; font-size: 1rem;">Quality Inspector Summary</h2>
-                    <button type="button" class="btn btn-outline" id="qa-summary-toggle"
-                        onclick="toggleQASummarySection()" aria-expanded="false" aria-controls="qa-summary-content"
-                        aria-label="Expand Quality Inspector Summary section"
-                        style="padding: 0.25rem 0.5rem; font-size: 0.875rem;">
+            <div class="card-header compact-header">
+                <div class="d-flex justify-between align-items-center w-full">
+                    <h2 class="card-title compact-title">Quality Inspector Summary</h2>
+                    <button type="button" class="btn btn-outline btn-sm" id="qa-summary-toggle"
+                        data-action="toggleQASummarySection" aria-expanded="false" aria-controls="qa-summary-content"
+                        aria-label="Expand Quality Inspector Summary section">
                         <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
             <div id="qa-summary-content" class="collapsible">
-                <div class="card-body" style="padding: 0.75rem 1rem;">
+                <div class="card-body compact-body">
                     <!-- Row 1: Process & Item Marked -->
-                    <div
-                        style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem 1.5rem; font-size: 0.875rem; margin-bottom: 0.5rem;">
-                        <div style="display: flex; gap: 0.5rem; grid-column: 1;">
-                            <strong style="min-width: 140px; color: var(--primary-color);">Process:</strong>
-                            <span id="qa-summary-process" style="color: #666;">—</span>
+                    <div class="summary-grid-3col summary-text-sm mb-2">
+                        <div class="summary-field">
+                            <strong class="summary-label-sm text-primary">Process:</strong>
+                            <span id="qa-summary-process" class="text-muted">-</span>
                         </div>
-                        <div style="display: flex; gap: 0.5rem; grid-column: 2;">
-                            <strong style="min-width: 140px; color: var(--primary-color);">Item Marked:</strong>
-                            <span id="qa-summary-item-marked" style="color: #666;">—</span>
+                        <div class="summary-field">
+                            <strong class="summary-label-sm text-primary">Item Marked:</strong>
+                            <span id="qa-summary-item-marked" class="text-muted">-</span>
                         </div>
                     </div>
 
                     <!-- Row 2: Supplier, PO/Prod No., Sales Order -->
-                    <div
-                        style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem 1.5rem; font-size: 0.875rem; margin-bottom: 0.5rem;">
-                        <div style="display: flex; gap: 0.5rem; grid-column: 1;">
-                            <strong style="min-width: 140px; color: var(--primary-color);">Supplier:</strong>
-                            <span id="qa-summary-supplier" style="color: #666;">—</span>
+                    <div class="summary-grid-3col summary-text-sm mb-2">
+                        <div class="summary-field">
+                            <strong class="summary-label-sm text-primary">Supplier:</strong>
+                            <span id="qa-summary-supplier" class="text-muted">-</span>
                         </div>
-                        <div style="display: flex; gap: 0.5rem; grid-column: 2;">
-                            <strong style="min-width: 140px; color: var(--primary-color);">PO/Prod No.:</strong>
-                            <span id="qa-summary-po" style="color: #666;">—</span>
+                        <div class="summary-field">
+                            <strong class="summary-label-sm text-primary">PO/Prod No.:</strong>
+                            <span id="qa-summary-po" class="text-muted">-</span>
                         </div>
-                        <div style="display: flex; gap: 0.5rem; grid-column: 3;">
-                            <strong style="min-width: 140px; color: var(--primary-color);">Sales Order:</strong>
-                            <span id="qa-summary-sales-order" style="color: #666;">—</span>
+                        <div class="summary-field">
+                            <strong class="summary-label-sm text-primary">Sales Order:</strong>
+                            <span id="qa-summary-sales-order" class="text-muted">-</span>
                         </div>
                     </div>
 
                     <!-- Row 3: Quantity Received, Quantity Defective, Evidence -->
-                    <div
-                        style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem 1.5rem; font-size: 0.875rem; margin-bottom: 0.5rem;">
-                        <div style="display: flex; gap: 0.5rem; grid-column: 1;">
-                            <strong style="min-width: 140px; color: var(--primary-color);">Qty Received:</strong>
-                            <span id="qa-summary-qty-received" style="color: #666;">—</span>
+                    <div class="summary-grid-3col summary-text-sm mb-2">
+                        <div class="summary-field">
+                            <strong class="summary-label-sm text-primary">Qty Received:</strong>
+                            <span id="qa-summary-qty-received" class="text-muted">-</span>
                         </div>
-                        <div style="display: flex; gap: 0.5rem; grid-column: 2;">
-                            <strong style="min-width: 140px; color: var(--primary-color);">Qty Defective:</strong>
-                            <span id="qa-summary-qty-defective" style="color: #666;">—</span>
+                        <div class="summary-field">
+                            <strong class="summary-label-sm text-primary">Qty Defective:</strong>
+                            <span id="qa-summary-qty-defective" class="text-muted">-</span>
                         </div>
-                        <div style="display: flex; gap: 0.5rem; grid-column: 3;">
-                            <strong style="min-width: 140px; color: var(--primary-color);">Evidence:</strong>
-                            <span id="qa-summary-evidence" style="color: #666;">—</span>
+                        <div class="summary-field">
+                            <strong class="summary-label-sm text-primary">Evidence:</strong>
+                            <span id="qa-summary-evidence" class="text-muted">-</span>
                         </div>
                     </div>
 
                     <!-- Row 4: QA Rep Name & QA Date -->
-                    <div
-                        style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem 1.5rem; font-size: 0.875rem; margin-bottom: 0.5rem;">
-                        <div style="display: flex; gap: 0.5rem; grid-column: 1;">
-                            <strong style="min-width: 140px; color: var(--primary-color);">QA Rep Name:</strong>
-                            <span id="qa-summary-rep-name" style="color: #666;">—</span>
+                    <div class="summary-grid-3col summary-text-sm mb-2">
+                        <div class="summary-field">
+                            <strong class="summary-label-sm text-primary">QA Rep Name:</strong>
+                            <span id="qa-summary-rep-name" class="text-muted">-</span>
                         </div>
-                        <div style="display: flex; gap: 0.5rem; grid-column: 2;">
-                            <strong style="min-width: 140px; color: var(--primary-color);">QA Date:</strong>
-                            <span id="qa-summary-rep-date" style="color: #666;">—</span>
+                        <div class="summary-field">
+                            <strong class="summary-label-sm text-primary">QA Date:</strong>
+                            <span id="qa-summary-rep-date" class="text-muted">-</span>
                         </div>
                     </div>
 
                     <!-- Item Description (truncated if long) -->
-                    <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border-color);">
-                        <div style="display: flex; gap: 0.5rem; font-size: 0.875rem;">
-                            <strong style="min-width: 140px; color: var(--primary-color);">Item Description:</strong>
-                            <div id="qa-summary-item-description"
-                                style="color: #666; flex: 1; max-height: 2.5em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.25em;">
-                                —</div>
+                    <div class="summary-section-border-top">
+                        <div class="summary-field summary-text-sm">
+                            <strong class="summary-label-sm text-primary">Item Description:</strong>
+                            <div id="qa-summary-item-description" class="text-muted flex-1 text-clamp-2">
+                                -</div>
                         </div>
                     </div>
 
                     <!-- Defect Description (truncated if long) -->
-                    <div style="margin-top: 0.5rem;">
-                        <div style="display: flex; gap: 0.5rem; font-size: 0.875rem;">
-                            <strong style="min-width: 140px; color: var(--primary-color);">Defect Description:</strong>
-                            <div id="qa-summary-defect-description"
-                                style="color: #666; flex: 1; max-height: 2.5em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.25em;">
-                                —</div>
+                    <div class="mt-2">
+                        <div class="summary-field summary-text-sm">
+                            <strong class="summary-label-sm text-primary">Defect Description:</strong>
+                            <div id="qa-summary-defect-description" class="text-muted flex-1 text-clamp-2">
+                                -</div>
                         </div>
                     </div>
                 </div>
@@ -219,72 +133,71 @@
 
         <!-- Engineering Manager Summary Section -->
         <div class="card">
-            <div class="card-header" style="padding: 0.75rem 1rem;">
-                <div class="d-flex" style="justify-content: space-between; align-items: center; width: 100%;">
-                    <h2 class="card-title" style="margin: 0; font-size: 1rem;">Engineering Manager Summary</h2>
-                    <button type="button" class="btn btn-outline" id="eng-summary-toggle"
-                        onclick="toggleEngSummarySection()" aria-expanded="false" aria-controls="eng-summary-content"
-                        aria-label="Expand Engineering Manager Summary section"
-                        style="padding: 0.25rem 0.5rem; font-size: 0.875rem;">
+            <div class="card-header compact-header">
+                <div class="d-flex justify-between align-items-center w-full">
+                    <h2 class="card-title compact-title">Engineering Manager Summary</h2>
+                    <button type="button" class="btn btn-outline btn-sm" id="eng-summary-toggle"
+                        data-action="toggleEngSummarySection" aria-expanded="false" aria-controls="eng-summary-content"
+                        aria-label="Expand Engineering Manager Summary section">
                         <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
             <div id="eng-summary-content" class="collapsible">
-                <div class="card-body" style="padding: 0.75rem 1rem;">
+                <div class="card-body compact-body">
                     <!-- Row 1: Review by CF Engineering and Drawing Update -->
-                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem 1.5rem; font-size: 0.875rem; margin-bottom: 0.5rem;">
-                        <div style="display: flex; gap: 0.5rem; align-items: baseline;">
-                            <strong style="min-width: 200px; color: var(--primary-color); font-size: 0.875rem;">Review by CF Engineering:</strong>
-                            <span id="eng-summary-cf-review" style="color: #666; font-size: 0.875rem;">—</span>
+                    <div class="summary-grid-3col summary-text-sm mb-2">
+                        <div class="summary-field align-baseline">
+                            <strong class="summary-label-md text-primary">Review by CF Engineering:</strong>
+                            <span id="eng-summary-cf-review" class="text-muted">-</span>
                         </div>
-                        <div style="display: flex; gap: 0.5rem; align-items: baseline;">
-                            <strong style="min-width: 180px;color: var(--primary-color); font-size: 0.875rem;">Drawing Update:</strong>
-                            <span id="eng-summary-drawing-update" style="color: #666; font-size: 0.875rem;">—</span>
+                        <div class="summary-field align-baseline">
+                            <strong class="summary-label-md text-primary">Drawing Update:</strong>
+                            <span id="eng-summary-drawing-update" class="text-muted">-</span>
                         </div>
                     </div>
 
                     <!-- Row 2: Original Rev. Number, Updated Rev. Number, Revision Date -->
-                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem 1.5rem; font-size: 0.875rem; margin-bottom: 0.5rem;">
-                        <div style="display: flex; gap: 0.5rem; align-items: baseline;">
-                            <strong style="min-width: 200px; font-size: 0.875rem; color: var(--dark-gray);">Original Rev. Number:</strong>
-                            <span style="color: #666; font-size: 0.875rem;" id="eng-summary-original-rev">—</span>
+                    <div class="summary-grid-3col summary-text-sm mb-2">
+                        <div class="summary-field align-baseline">
+                            <strong class="summary-label-md text-dark-gray">Original Rev. Number:</strong>
+                            <span class="text-muted" id="eng-summary-original-rev">-</span>
                         </div>
-                        <div style="display: flex; gap: 0.5rem; align-items: baseline;">
-                            <strong style="min-width: 180px; font-size: 0.875rem; color: var(--dark-gray);">Updated Rev. Number:</strong>
-                            <span style="color: #666; font-size: 0.875rem;" id="eng-summary-updated-rev">—</span>
+                        <div class="summary-field align-baseline">
+                            <strong class="summary-label-md text-dark-gray">Updated Rev. Number:</strong>
+                            <span class="text-muted" id="eng-summary-updated-rev">-</span>
                         </div>
-                        <div style="display: flex; gap: 0.5rem; align-items: baseline;">
-                            <strong style="min-width: 140px; font-size: 0.875rem; color: var(--dark-gray);">Revision Date:</strong>
-                            <span style="color: #666; font-size: 0.875rem;" id="eng-summary-revision-date">—</span>
+                        <div class="summary-field align-baseline">
+                            <strong class="summary-label-md text-dark-gray">Revision Date:</strong>
+                            <span class="text-muted" id="eng-summary-revision-date">-</span>
                         </div>
                     </div>
 
                     <!-- Row 3: Engineering Manager Name and Engineering Date -->
-                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem 1.5rem; font-size: 0.875rem; margin-bottom: 0.5rem;">
-                        <div style="display: flex; gap: 0.5rem; align-items: baseline;">
-                            <strong style="min-width: 200px; font-size: 0.875rem; color: var(--dark-gray);">Engineering Manager Name:</strong>
-                            <span style="color: #666; font-size: 0.875rem;" id="eng-summary-manager-name">—</span>
+                    <div class="summary-grid-3col summary-text-sm mb-2">
+                        <div class="summary-field align-baseline">
+                            <strong class="summary-label-md text-dark-gray">Engineering Manager Name:</strong>
+                            <span class="text-muted" id="eng-summary-manager-name">-</span>
                         </div>
-                        <div style="display: flex; gap: 0.5rem; align-items: baseline;">
-                            <strong style="min-width: 180px; font-size: 0.875rem; color: var(--dark-gray);">Engineering Date:</strong>
-                            <span style="color: #666; font-size: 0.875rem;" id="eng-summary-manager-date">—</span>
+                        <div class="summary-field align-baseline">
+                            <strong class="summary-label-md text-dark-gray">Engineering Date:</strong>
+                            <span class="text-muted" id="eng-summary-manager-date">-</span>
                         </div>
                     </div>
 
                     <!-- Disposition -->
-                    <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border-color);">
-                        <div style="display: flex; gap: 0.5rem; align-items: baseline;">
-                            <strong style="min-width: 200px; color: var(--primary-color); font-size: 0.875rem;">Disposition:</strong>
-                            <div id="eng-summary-disposition" style="color: #666; font-size: 0.875rem; max-height: 3em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; line-height: 1.25em;">—</div>
+                    <div class="summary-section-border-top">
+                        <div class="summary-field align-baseline">
+                            <strong class="summary-label-md text-primary">Disposition:</strong>
+                            <div id="eng-summary-disposition" class="text-muted text-clamp-3">-</div>
                         </div>
                     </div>
 
                     <!-- Customer Notification -->
-                    <div style="margin-top: 0.5rem;">
-                        <div style="display: flex; gap: 0.5rem; align-items: baseline;">
-                            <strong style="min-width: 200px; color: var(--primary-color); font-size: 0.875rem;">Customer Notification:</strong>
-                            <span id="eng-summary-customer-notification" style="color: #666; font-size: 0.875rem;">—</span>
+                    <div class="mt-2">
+                        <div class="summary-field align-baseline">
+                            <strong class="summary-label-md text-primary">Customer Notification:</strong>
+                            <span id="eng-summary-customer-notification" class="text-muted">-</span>
                         </div>
                     </div>
                 </div>
@@ -294,18 +207,18 @@
         <!-- NCR Creation Form -->
         <form id="ncrForm" class="card" novalidate>
             <div class="card-header">
-                <div class="d-flex" style="align-items: center; width: 100%;">
-                    <h2 class="card-title" style="margin: 0;">Operations Manager Portion</h2>
-                    <div class="header-actions" style="margin-left: auto; display: flex; gap: 0.5rem;">
-                        <button type="button" class="btn btn-outline" onclick="showCloseNCRConfirm()"
+                <div class="d-flex align-items-center w-full">
+                    <h2 class="card-title m-0">Operations Manager Portion</h2>
+                    <div class="header-actions ml-auto d-flex gap-2">
+                        <button type="button" class="btn btn-outline" data-action="showCloseNCRConfirm"
                             aria-label="Close NCR">
                             <i class="fas fa-times" aria-hidden="true"></i> Close NCR
                         </button>
-                        <button type="button" class="btn btn-outline" onclick="saveDraft()" aria-label="Save as draft">
+                        <button type="button" class="btn btn-outline" data-action="saveDraft" aria-label="Save as draft">
                             <i class="fas fa-save" aria-hidden="true"></i> Save as Draft
                         </button>
                         <button type="button" class="btn btn-primary" aria-label="Complete Operations Portion"
-                            onclick="completeOperationsPortion()">
+                            data-action="completeOperationsPortion">
                             <i class="fas fa-paper-plane" aria-hidden="true"></i> Complete Operations Portion
                         </button>
                     </div>
@@ -323,7 +236,7 @@
                 <div class="form-section">
                     <h3 class="required">1. Operations Manager's Preliminary Decision</h3>
                     <div class="group requires-selection">
-                        <fieldset class="radio-group" role="radiogroup" aria-labelledby="preliminary-decision" style="flex-wrap: wrap;">
+                        <fieldset class="radio-group flex-wrap" role="radiogroup" aria-labelledby="preliminary-decision">
                             <legend id="preliminary-decision" class="sr-only">Preliminary Decision options</legend>
                             <div class="radio-item prelim-radio-item">
                                 <input type="radio" id="prelim-decision-return" name="preliminary-decision" value="return-to-supplier" required tabindex="3">
@@ -362,12 +275,12 @@
                         </fieldset>
                     </div>
 
-                    <p class="form-text" style="color: #d68910; font-weight: 500; margin-top: 0.5rem;">
+                    <p class="form-text form-note">
                         <i class="fas fa-info-circle" aria-hidden="true"></i>
                         <strong>Note:</strong> If you select "Yes", you must indicate the CAR number.
                     </p>
 
-                    <div class="form-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                    <div class="form-grid form-grid-auto">
                         <div class="form-group">
                             <label for="car-number" class="form-label required">CAR # (If 'Yes')</label>
                             <input type="text" id="car-number" name="car-number" class="form-control" placeholder="Enter CAR number" disabled tabindex="9">
@@ -392,12 +305,12 @@
                         </fieldset>
                     </div>
 
-                    <p class="form-text" style="color: #d68910; font-weight: 500; margin-top: 0.5rem;">
+                    <p class="form-text form-note">
                         <i class="fas fa-info-circle" aria-hidden="true"></i>
                         <strong>Note:</strong> If you select "Yes", you must indicate type & expected date of follow-up.
                     </p>
 
-                    <div class="form-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                    <div class="form-grid form-grid-auto">
                         <div class="form-group">
                             <label for="follow-up-type" class="form-label required">Type (If 'Yes')</label>
                             <input type="text" id="follow-up-type" name="follow-up-type" class="form-control" placeholder="Enter follow-up type" disabled tabindex="12">
@@ -425,7 +338,7 @@
                             </div>
                         </fieldset>
                     </div>
-                    <p class="form-text" style="color: #d68910; font-weight: 500; margin-top: 0.5rem;">
+                    <p class="form-text form-note">
                         <i class="fas fa-info-circle" aria-hidden="true"></i>
                         <strong>Note:</strong> If you select "No", you must complete Section 4.1 (New NCR Number).
                     </p>
@@ -434,7 +347,7 @@
                 <!-- New NCR Number Section -->
                 <div class="form-section">
                     <h3 class="required">4.1. New NCR Number</h3>
-                    <div class="form-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                    <div class="form-grid form-grid-auto">
                         <div class="form-group">
                             <label for="new-ncr-number" class="form-label required">New NCR Number</label>
                             <input type="text" id="new-ncr-number" name="new-ncr-number" class="form-control" placeholder="Enter new NCR number" disabled tabindex="16">
@@ -452,10 +365,10 @@
 
                 <!-- Engineering Manager Sign-off Section (moved below evidence) -->
                 <div class="form-section">
-                    <div class="d-flex" style="justify-content: space-between; align-items: center;">
-                        <h3 style="margin: 0;">5. Operations Manager Sign-off</h3>
+                    <div class="d-flex justify-between align-items-center">
+                        <h3 class="m-0">5. Operations Manager Sign-off</h3>
                         <button type="button" class="btn btn-outline" id="signoff-toggle"
-                            onclick="toggleSignoffSection()" aria-expanded="false"
+                            data-action="toggleSignoffSection" aria-expanded="false"
                             aria-controls="signoff-section-content"
                             aria-label="Expand Operations Manager Sign-off section">
                             <i class="fas fa-chevron-up" aria-hidden="true"></i>
@@ -466,11 +379,11 @@
                             <p><strong>Instructions:</strong> Completed NCR to be forwarded to the Quality Inspector and Procurement with any relevant Operations Manager's decision.</p>
                         </div>
 
-                        <p class="form-text" style="margin-bottom: 0.5rem;">
-                            <strong>NCR Number:</strong> <span id="ncr-number-display-duplicate">—</span>
+                        <p class="form-text mb-2">
+                            <strong>NCR Number:</strong> <span id="ncr-number-display-duplicate">-</span>
                         </p>
 
-                        <div class="sign-off-grid" style="max-width: 100%; overflow-x: hidden;">
+                        <div class="sign-off-grid sign-off-grid-contained">
                             <div class="form-group">
                                 <label for="op-manager-name" class="form-label required">Operations Manager</label>
                                 <input type="text" id="op-manager-name" name="op-manager-name" class="form-control"
@@ -488,18 +401,17 @@
             </div>
 
             <!-- Form Action Buttons -->
-            <div class="card-footer"
-                style="display: flex; justify-content: flex-end; gap: 0.5rem; padding: 1.5rem; border-top: 1px solid var(--border-color);">
-                <button type="button" class="btn btn-outline" onclick="showCloseNCRConfirm()" aria-label="Close NCR"
+            <div class="card-footer card-footer-actions">
+                <button type="button" class="btn btn-outline" data-action="showCloseNCRConfirm" aria-label="Close NCR"
                     tabindex="21">
                     <i class="fas fa-times" aria-hidden="true"></i> Close NCR
                 </button>
-                <button type="button" class="btn btn-outline" onclick="saveDraft()" aria-label="Save as draft"
+                <button type="button" class="btn btn-outline" data-action="saveDraft" aria-label="Save as draft"
                     tabindex="22">
                     <i class="fas fa-save" aria-hidden="true"></i> Save as Draft
                 </button>
                 <button type="button" class="btn btn-primary" aria-label="Complete Operations Portion"
-                    onclick="completeOperationsPortion()" tabindex="23">
+                    data-action="completeOperationsPortion" tabindex="23">
                     <i class="fas fa-paper-plane" aria-hidden="true"></i> Complete Operations Portion
                 </button>
             </div>
@@ -507,22 +419,20 @@
     </main>
 
     <!-- Close NCR Confirmation Modal -->
-    <div id="closeNCRModal" class="modal-overlay"
-        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 2000; align-items: center; justify-content: center; flex-direction: column;">
-        <div class="modal-content"
-            style="background: white; padding: 2rem; border-radius: 8px; max-width: 500px; width: 90%; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);">
-            <h3 style="margin: 0 0 1rem 0; color: var(--primary-color);">Close NCR</h3>
-            <p style="margin: 0 0 1rem 0; color: var(--dark-gray);">Are you sure you want to close this NCR? This
+    <div id="closeNCRModal" class="modal-overlay hidden">
+        <div class="modal-content modal-md">
+            <h3 class="modal-title">Close NCR</h3>
+            <p class="modal-text">Are you sure you want to close this NCR? This
                 action cannot be undone.</p>
-            <div class="form-group" style="margin-bottom: 1.5rem;">
-                <label for="close-ncr-reason" class="form-label required" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Reason for Closing</label>
-                <textarea id="close-ncr-reason" class="form-control" rows="4" placeholder="Please provide a reason for closing this NCR..." required style="width: 100%; resize: vertical;"></textarea>
+            <div class="form-group mb-4">
+                <label for="close-ncr-reason" class="form-label required form-label-bold">Reason for Closing</label>
+                <textarea id="close-ncr-reason" class="form-control w-full" rows="4" placeholder="Please provide a reason for closing this NCR..." required></textarea>
             </div>
-            <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
-                <button type="button" class="btn btn-outline" onclick="hideCloseNCRConfirm()" aria-label="Cancel">
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" data-action="hideCloseNCRConfirm" aria-label="Cancel">
                     Cancel
                 </button>
-                <button type="button" class="btn btn-primary" onclick="confirmCloseNCR()" aria-label="Close NCR">
+                <button type="button" class="btn btn-primary" data-action="confirmCloseNCR" aria-label="Close NCR">
                     Close NCR
                 </button>
             </div>
@@ -530,874 +440,22 @@
     </div>
 
     <!-- Complete Operations Portion Confirmation Modal -->
-    <div id="completeOperationsModal" class="modal-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 2000; align-items: center; justify-content: center; flex-direction: column;" onclick="if(event.target === this) hideCompleteOperationsConfirm();">
-        <div class="modal-content" style="background: white; padding: 2rem; border-radius: 8px; max-width: 500px; width: 90%; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);" onclick="event.stopPropagation();">
-            <h3 style="margin: 0 0 1rem 0; color: var(--primary-color);">Complete Operations Portion</h3>
-            <p style="margin: 0 0 1.5rem 0; color: var(--dark-gray);">Are you sure you want to complete the Operations portion?</p>
-            <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
-                <button type="button" class="btn btn-outline" onclick="hideCompleteOperationsConfirm()" aria-label="Cancel">
+    <div id="completeOperationsModal" class="modal-overlay hidden">
+        <div class="modal-content modal-md">
+            <h3 class="modal-title">Complete Operations Portion</h3>
+            <p class="modal-text">Are you sure you want to complete the Operations portion?</p>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" data-action="hideCompleteOperationsConfirm" aria-label="Cancel">
                     Cancel
                 </button>
-                <button type="button" class="btn btn-primary" onclick="confirmCompleteOperations()" aria-label="Complete">
+                <button type="button" class="btn btn-primary" data-action="confirmCompleteOperations" aria-label="Complete">
                     Complete
                 </button>
             </div>
         </div>
     </div>
 
-    <script src="../scripts/main.js"></script>
-    <script>
-        // Close NCR Confirmation Modal Functions
-        function showCloseNCRConfirm() {
-            const modal = document.getElementById('closeNCRModal');
-            if (modal) {
-                modal.style.display = 'flex';
-            }
-        }
-
-        function hideCloseNCRConfirm() {
-            const modal = document.getElementById('closeNCRModal');
-            if (modal) {
-                modal.style.display = 'none';
-                // Clear the reason field when hiding
-                const reasonField = document.getElementById('close-ncr-reason');
-                if (reasonField) {
-                    reasonField.value = '';
-                    reasonField.classList.remove('is-invalid');
-                }
-            }
-        }
-
-        function confirmCloseNCR() {
-            // Get the reason field
-            const reasonField = document.getElementById('close-ncr-reason');
-            if (!reasonField) {
-                console.error('Reason field not found');
-                return;
-            }
-            
-            // Validate that reason is provided
-            const reason = reasonField.value.trim();
-            if (!reason) {
-                reasonField.classList.add('is-invalid');
-                reasonField.focus();
-                if (typeof showNotification === 'function') {
-                    showNotification('Please provide a reason for closing the NCR.', 'error');
-                } else {
-                    alert('Please provide a reason for closing the NCR.');
-                }
-                return;
-            }
-            
-            // Get NCR number from the display element
-            const ncrNumberEl = document.getElementById('ncr-number-display') || document.getElementById('ncr-number-display-duplicate');
-            const ncrNumber = ncrNumberEl ? ncrNumberEl.textContent.trim() : 'NCR';
-
-            // Hide the modal
-            hideCloseNCRConfirm();
-
-            // Navigate immediately with NCR number as URL parameter
-            window.location.href = `../eg/index.html?ncrClosed=${encodeURIComponent(ncrNumber)}`;
-        }
-
-        // Close modal when clicking outside of it
-        document.addEventListener('DOMContentLoaded', function () {
-            const modal = document.getElementById('closeNCRModal');
-            if (modal) {
-                modal.addEventListener('click', function (e) {
-                    if (e.target === modal) {
-                        hideCloseNCRConfirm();
-                    }
-                });
-            }
-        });
-
-        // Toggle function for QA Summary Section
-        function toggleQASummarySection() {
-            const content = document.getElementById('qa-summary-content');
-            const toggleBtn = document.getElementById('qa-summary-toggle');
-            if (!content || !toggleBtn) return;
-
-            const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-            const newExpanded = (!isExpanded).toString();
-
-            if (isExpanded) {
-                content.classList.remove('show');
-                toggleBtn.setAttribute('aria-label', 'Expand Quality Inspector Summary section');
-                toggleBtn.querySelector('i').classList.remove('fa-chevron-up');
-                toggleBtn.querySelector('i').classList.add('fa-chevron-down');
-            } else {
-                content.classList.add('show');
-                toggleBtn.setAttribute('aria-label', 'Collapse Quality Inspector Summary section');
-                toggleBtn.querySelector('i').classList.remove('fa-chevron-down');
-                toggleBtn.querySelector('i').classList.add('fa-chevron-up');
-            }
-
-            toggleBtn.setAttribute('aria-expanded', newExpanded);
-        }
-
-        // Toggle function for Engineering Manager Summary Section
-        function toggleEngSummarySection() {
-            const content = document.getElementById('eng-summary-content');
-            const toggleBtn = document.getElementById('eng-summary-toggle');
-            if (!content || !toggleBtn) return;
-
-            const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-            const newExpanded = (!isExpanded).toString();
-
-            if (isExpanded) {
-                content.classList.remove('show');
-                toggleBtn.setAttribute('aria-label', 'Expand Engineering Manager Summary section');
-                toggleBtn.querySelector('i').classList.remove('fa-chevron-up');
-                toggleBtn.querySelector('i').classList.add('fa-chevron-down');
-            } else {
-                content.classList.add('show');
-                toggleBtn.setAttribute('aria-label', 'Collapse Engineering Manager Summary section');
-                toggleBtn.querySelector('i').classList.remove('fa-chevron-down');
-                toggleBtn.querySelector('i').classList.add('fa-chevron-up');
-            }
-
-            toggleBtn.setAttribute('aria-expanded', newExpanded);
-        }
-
-        // Enable/disable logic and field validation for form fields
-        document.addEventListener('DOMContentLoaded', function () {
-            // Get all relevant elements
-            const dispositionTextarea = document.getElementById('disposition');
-            const customerNotificationTextarea = document.getElementById('customer-notification-details');
-            const cfReviewRadios = document.querySelectorAll('input[name="cf-review"]');
-            const customerNotificationRadios = document.querySelectorAll('input[name="customer-notification"]');
-            const drawingUpdateRadios = document.querySelectorAll('input[name="drawing-update"]');
-            const revisionFields = [
-                document.getElementById('original-rev'),
-                document.getElementById('updated-rev'),
-                document.getElementById('revision-date'),
-                document.getElementById('engineer-name')
-            ];
-
-            // Function to update disposition field based on Section 1 selection
-            function updateDispositionField() {
-                const selectedReview = document.querySelector('input[name="cf-review"]:checked');
-                if (selectedReview && (selectedReview.value === 'repair' || selectedReview.value === 'rework')) {
-                    dispositionTextarea.disabled = false;
-                } else {
-                    dispositionTextarea.disabled = true;
-                    dispositionTextarea.value = ''; // Clear value when disabled
-                }
-            }
-
-            // Function to update customer notification field based on Section 3 selection
-            function updateCustomerNotificationField() {
-                const customerNotificationYes = document.getElementById('customer-notification-yes');
-                const isYesSelected = customerNotificationYes && customerNotificationYes.checked;
-
-                if (customerNotificationTextarea) {
-                    customerNotificationTextarea.disabled = !isYesSelected;
-                    if (!isYesSelected) {
-                        customerNotificationTextarea.value = ''; // Clear value when disabled
-                        // Clear any validation errors when disabled
-                        clearFieldError({ target: customerNotificationTextarea });
-                    }
-                }
-            }
-
-            // Function to update revision fields based on Section 4 selection
-            function updateRevisionFields() {
-                const drawingUpdateYes = document.getElementById('drawing-update-yes');
-                const isYesSelected = drawingUpdateYes && drawingUpdateYes.checked;
-
-                revisionFields.forEach(field => {
-                    if (field) {
-                        field.disabled = !isYesSelected;
-                        if (!isYesSelected) {
-                            field.value = ''; // Clear value when disabled
-                        }
-                    }
-                });
-            }
-
-            // Add event listeners to Section 1 radio buttons
-            cfReviewRadios.forEach(radio => {
-                radio.addEventListener('change', updateDispositionField);
-            });
-
-            // Add event listeners to Section 3 radio buttons
-            customerNotificationRadios.forEach(radio => {
-                radio.addEventListener('change', updateCustomerNotificationField);
-            });
-
-            // Add event listeners to Section 4 radio buttons
-            drawingUpdateRadios.forEach(radio => {
-                radio.addEventListener('change', updateRevisionFields);
-            });
-
-            // Initialize state on page load
-            updateDispositionField();
-            updateCustomerNotificationField();
-            updateRevisionFields();
-
-            // Add event listeners to clear invalid states when user starts filling fields
-            const form = document.getElementById('ncrForm');
-            if (form) {
-                // Clear invalid state on input/change for text fields, textareas, and selects
-                form.addEventListener('input', function (e) {
-                    if (e.target.classList.contains('is-invalid')) {
-                        clearFieldError({ target: e.target });
-                    }
-                });
-                form.addEventListener('change', function (e) {
-                    if (e.target.classList.contains('is-invalid')) {
-                        clearFieldError({ target: e.target });
-                    }
-                    // Clear invalid state for radio groups when selected
-                    if (e.target.type === 'radio') {
-                        const fieldset = e.target.closest('fieldset');
-                        if (fieldset && fieldset.classList.contains('fieldset-invalid')) {
-                            fieldset.classList.remove('fieldset-invalid');
-                        }
-                    }
-                });
-
-                // Add blur validation for Section 2 (Disposition) - only when enabled
-                const disposition = document.getElementById('disposition');
-                if (disposition) {
-                    disposition.addEventListener('blur', function () {
-                        if (!this.disabled && !this.value.trim()) {
-                            // Check if it should be required (Repair or Rework selected)
-                            const cfReview = form.querySelector('input[name="cf-review"]:checked');
-                            if (cfReview && (cfReview.value === 'repair' || cfReview.value === 'rework')) {
-                                showFieldError(this, 'This field is required');
-                            }
-                        }
-                    });
-                }
-
-                // Add blur validation for Section 3.1 (Customer Notification Details) - only when enabled
-                const customerNotificationDetails = document.getElementById('customer-notification-details');
-                if (customerNotificationDetails) {
-                    customerNotificationDetails.addEventListener('blur', function () {
-                        if (!this.disabled && !this.value.trim()) {
-                            // Check if it should be required (Yes selected in Section 3)
-                            const customerNotification = form.querySelector('input[name="customer-notification"]:checked');
-                            if (customerNotification && customerNotification.value === 'yes') {
-                                showFieldError(this, 'This field is required');
-                            }
-                        }
-                    });
-                }
-
-                // Add blur validation for Section 4 (Revision fields) - only when enabled
-                const revisionFieldIds = ['original-rev', 'updated-rev', 'revision-date', 'engineer-name'];
-                revisionFieldIds.forEach(fieldId => {
-                    const field = document.getElementById(fieldId);
-                    if (field) {
-                        field.addEventListener('blur', function () {
-                            if (!this.disabled && !this.value.trim()) {
-                                // Check if it should be required (Yes selected in Section 4)
-                                const drawingUpdate = form.querySelector('input[name="drawing-update"]:checked');
-                                if (drawingUpdate && drawingUpdate.value === 'yes') {
-                                    showFieldError(this, 'This field is required');
-                                }
-                            }
-                        });
-                    }
-                });
-            }
-        });
-
-        // Populate and expand QA Summary section when NCR is loaded
-        document.addEventListener('DOMContentLoaded', function () {
-            // Helper function to get query parameter
-            function getQueryParam(name) {
-                const urlParams = new URLSearchParams(window.location.search);
-                return urlParams.get(name);
-            }
-
-            // Helper function to map process codes to display names
-            function getProcessDisplayName(processCode) {
-                const processMap = {
-                    'supplier-rec-insp': 'Supplier Receiving Inspection',
-                    'wip-production': 'WIP Production',
-                    'final-insp': 'Final Inspection',
-                    'customer-complaint': 'Customer Complaint'
-                };
-                return processMap[processCode] || processCode;
-            }
-
-            // Helper function to format date
-            function formatDate(dateString) {
-                if (!dateString) return '—';
-                const date = new Date(dateString);
-                if (isNaN(date.getTime())) return dateString;
-                return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-            }
-
-            // Function to populate QA Summary section
-            function populateQASummary() {
-                const ncrId = getQueryParam('id');
-                if (!ncrId) return;
-
-                // Get NCR data
-                if (typeof getSampleNCRData !== 'function') return;
-                const dataMap = getSampleNCRData();
-                const data = dataMap[ncrId];
-                if (!data) return;
-
-                // Populate QA Summary fields
-                const processEl = document.getElementById('qa-summary-process');
-                if (processEl && data.processes && data.processes.length > 0) {
-                    const processNames = data.processes.map(p => getProcessDisplayName(p)).join(', ');
-                    processEl.textContent = processNames;
-                }
-
-                const itemMarkedEl = document.getElementById('qa-summary-item-marked');
-                if (itemMarkedEl) {
-                    itemMarkedEl.textContent = data.itemMarked === 'yes' ? 'Yes' : data.itemMarked === 'no' ? 'No' : '—';
-                }
-
-                const supplierEl = document.getElementById('qa-summary-supplier');
-                if (supplierEl) {
-                    supplierEl.textContent = data.supplierName || '—';
-                }
-
-                const poEl = document.getElementById('qa-summary-po');
-                if (poEl) {
-                    poEl.textContent = data.poNumber || '—';
-                }
-
-                const salesOrderEl = document.getElementById('qa-summary-sales-order');
-                if (salesOrderEl) {
-                    salesOrderEl.textContent = data.salesOrder || '—';
-                }
-
-                const qtyReceivedEl = document.getElementById('qa-summary-qty-received');
-                if (qtyReceivedEl) {
-                    qtyReceivedEl.textContent = data.quantityReceived != null ? data.quantityReceived.toString() : '—';
-                }
-
-                const qtyDefectiveEl = document.getElementById('qa-summary-qty-defective');
-                if (qtyDefectiveEl) {
-                    qtyDefectiveEl.textContent = data.quantityDefective != null ? data.quantityDefective.toString() : '—';
-                }
-
-                const evidenceEl = document.getElementById('qa-summary-evidence');
-                if (evidenceEl) {
-                    evidenceEl.textContent = 'Photos, Test Reports';
-                }
-
-                const repNameEl = document.getElementById('qa-summary-rep-name');
-                if (repNameEl) {
-                    repNameEl.textContent = 'John Smith';
-                }
-
-                const created = getQueryParam('created');
-                const repDateEl = document.getElementById('qa-summary-rep-date');
-                if (repDateEl) {
-                    repDateEl.textContent = created ? formatDate(created) : '—';
-                }
-
-                const itemDescEl = document.getElementById('qa-summary-item-description');
-                if (itemDescEl) {
-                    itemDescEl.textContent = data.itemDescription || '—';
-                }
-
-                const defectDescEl = document.getElementById('qa-summary-defect-description');
-                if (defectDescEl) {
-                    defectDescEl.textContent = data.defectDescription || '—';
-                }
-
-                // Populate NCR Number, Creation Date, and Opening Date
-                const ncrNumberDisplay = document.getElementById('ncr-number-display');
-                if (ncrNumberDisplay) {
-                    ncrNumberDisplay.textContent = ncrId;
-                }
-
-                const ncrNumberDisplayDuplicate = document.getElementById('ncr-number-display-duplicate');
-                if (ncrNumberDisplayDuplicate) {
-                    ncrNumberDisplayDuplicate.textContent = ncrId;
-                }
-
-                if (created) {
-                    // Helper function to format date for header (long format)
-                    function formatDateLong(dateString) {
-                        if (!dateString) return '—';
-                        try {
-                            const [y, m, d] = dateString.split('-').map(Number);
-                            const date = new Date(y, (m || 1) - 1, d || 1);
-                            return date.toLocaleDateString('en-US', {
-                                year: 'numeric',
-                                month: 'long',
-                                day: 'numeric'
-                            });
-                        } catch (_) {
-                            return dateString;
-                        }
-                    }
-
-                    // Update Creation Date
-                    const creationDateEl = document.getElementById('ncr-creation-date');
-                    if (creationDateEl) {
-                        creationDateEl.textContent = formatDateLong(created);
-                    }
-
-                    // Update Opening Date (1 day before Creation Date)
-                    const openingDateEl = document.getElementById('ncr-opening-date');
-                    if (openingDateEl) {
-                        try {
-                            const [y, m, d] = created.split('-').map(Number);
-                            const createdDate = new Date(y, (m || 1) - 1, d || 1);
-                            const openingDate = new Date(createdDate);
-                            openingDate.setDate(openingDate.getDate() - 1);
-                            openingDateEl.textContent = openingDate.toLocaleDateString('en-US', {
-                                year: 'numeric',
-                                month: 'long',
-                                day: 'numeric'
-                            });
-                        } catch (_) {
-                            openingDateEl.textContent = '—';
-                        }
-                    }
-                }
-
-                // Auto-expand the QA Summary section
-                const content = document.getElementById('qa-summary-content');
-                const toggleBtn = document.getElementById('qa-summary-toggle');
-                if (content && toggleBtn) {
-                    const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-                    if (!isExpanded) {
-                        content.classList.add('show');
-                        toggleBtn.setAttribute('aria-label', 'Collapse Quality Inspector Summary section');
-                        toggleBtn.setAttribute('aria-expanded', 'true');
-                        const icon = toggleBtn.querySelector('i');
-                        if (icon) {
-                            icon.classList.remove('fa-chevron-down');
-                            icon.classList.add('fa-chevron-up');
-                        }
-                    }
-                }
-            }
-
-            // Function to populate Engineering Manager Summary section
-            function populateEngSummary() {
-                const ncrId = getQueryParam('id');
-                if (!ncrId) return;
-
-                const created = getQueryParam('created');
-                
-                // Engineering Manager data - specific data for some NCRs, defaults for others
-                let engData = {
-                    '2024-003': {
-                        cfReview: 'Repair',
-                        disposition: '1. Inspect all gaskets for dimensional tolerance\n2. Re-measure inner diameter using calibrated tools',
-                        customerNotification: 'No',
-                        drawingUpdate: 'No',
-                        originalRev: '—',
-                        updatedRev: '—',
-                        revisionDate: '—',
-                        managerName: 'Alex Smith',
-                        managerDate: created
-                    },
-                    '2024-005': {
-                        cfReview: 'Rework',
-                        disposition: '1. Remove existing terminal block labels\n2. Apply new labels per specification',
-                        customerNotification: 'Yes',
-                        drawingUpdate: 'Yes',
-                        originalRev: 'Rev A',
-                        updatedRev: 'Rev B',
-                        revisionDate: '2024-03-10',
-                        managerName: 'Alex Smith',
-                        managerDate: created
-                    }
-                };
-
-                // Get Engineering Manager data for this NCR, or use defaults
-                const currentEngData = engData[ncrId] || {
-                    cfReview: 'Use As Is',
-                    disposition: '—',
-                    customerNotification: 'No',
-                    drawingUpdate: 'No',
-                    originalRev: '—',
-                    updatedRev: '—',
-                    revisionDate: '—',
-                    managerName: 'Alex Smith',
-                    managerDate: created
-                };
-
-                const engCfReviewEl = document.getElementById('eng-summary-cf-review');
-                if (engCfReviewEl) {
-                    engCfReviewEl.textContent = currentEngData.cfReview;
-                }
-
-                const engDispositionEl = document.getElementById('eng-summary-disposition');
-                if (engDispositionEl) {
-                    engDispositionEl.textContent = currentEngData.disposition;
-                }
-
-                const engCustomerNotifEl = document.getElementById('eng-summary-customer-notification');
-                if (engCustomerNotifEl) {
-                    engCustomerNotifEl.textContent = currentEngData.customerNotification;
-                }
-
-                const engDrawingUpdateEl = document.getElementById('eng-summary-drawing-update');
-                if (engDrawingUpdateEl) {
-                    engDrawingUpdateEl.textContent = currentEngData.drawingUpdate;
-                }
-
-                const engOriginalRevEl = document.getElementById('eng-summary-original-rev');
-                if (engOriginalRevEl) {
-                    engOriginalRevEl.textContent = currentEngData.originalRev;
-                }
-
-                const engUpdatedRevEl = document.getElementById('eng-summary-updated-rev');
-                if (engUpdatedRevEl) {
-                    engUpdatedRevEl.textContent = currentEngData.updatedRev;
-                }
-
-                const engRevisionDateEl = document.getElementById('eng-summary-revision-date');
-                if (engRevisionDateEl) {
-                    if (currentEngData.revisionDate && currentEngData.revisionDate !== '—') {
-                        engRevisionDateEl.textContent = formatDate(currentEngData.revisionDate);
-                    } else {
-                        engRevisionDateEl.textContent = currentEngData.revisionDate;
-                    }
-                }
-
-                const engManagerNameEl = document.getElementById('eng-summary-manager-name');
-                if (engManagerNameEl) {
-                    engManagerNameEl.textContent = currentEngData.managerName;
-                }
-
-                const engManagerDateEl = document.getElementById('eng-summary-manager-date');
-                if (engManagerDateEl) {
-                    engManagerDateEl.textContent = currentEngData.managerDate ? formatDate(currentEngData.managerDate) : '—';
-                }
-
-                // Auto-expand the Engineering Manager Summary section
-                const engContent = document.getElementById('eng-summary-content');
-                const engToggleBtn = document.getElementById('eng-summary-toggle');
-                if (engContent && engToggleBtn) {
-                    const isExpanded = engToggleBtn.getAttribute('aria-expanded') === 'true';
-                    if (!isExpanded) {
-                        engContent.classList.add('show');
-                        engToggleBtn.setAttribute('aria-label', 'Collapse Engineering Manager Summary section');
-                        engToggleBtn.setAttribute('aria-expanded', 'true');
-                        const icon = engToggleBtn.querySelector('i');
-                        if (icon) {
-                            icon.classList.remove('fa-chevron-down');
-                            icon.classList.add('fa-chevron-up');
-                        }
-                    }
-                }
-            }
-
-            // Function to populate Operations Manager Sign-off
-            function populateOperationsManagerSignoff() {
-                const opManagerName = document.getElementById('op-manager-name');
-                const opManagerDate = document.getElementById('op-manager-date');
-
-                if (opManagerName) {
-                    opManagerName.value = 'Sarah Johnson';
-                }
-
-                if (opManagerDate) {
-                    const today = new Date();
-                    const year = today.getFullYear();
-                    const month = String(today.getMonth() + 1).padStart(2, '0');
-                    const day = String(today.getDate()).padStart(2, '0');
-                    opManagerDate.value = `${year}-${month}-${day}`;
-                }
-            }
-
-            // Populate QA Summary when page loads
-            // Use setTimeout to ensure getSampleNCRData is available
-            setTimeout(function() {
-                populateQASummary();
-                populateEngSummary();
-                populateOperationsManagerSignoff();
-            }, 100);
-        });
-
-        // -------- Operations Manager Form Validation --------
-        function highlightAllInvalidOperationsFields(form) {
-            // Clear previous invalid states
-            const previousInvalid = form.querySelectorAll('.is-invalid');
-            previousInvalid.forEach(field => {
-                field.classList.remove('is-invalid');
-                const errorElement = field.parentNode.querySelector('.invalid-feedback');
-                if (errorElement) {
-                    errorElement.remove();
-                }
-            });
-            
-            // Clear invalid states for radio groups
-            const previousInvalidGroups = form.querySelectorAll('.fieldset-invalid');
-            previousInvalidGroups.forEach(fieldset => {
-                fieldset.classList.remove('fieldset-invalid');
-                removeGroupWarning(fieldset);
-            });
-            
-            let hasInvalid = false;
-            const invalidFields = [];
-            
-            // Validate Section 1: Operations Manager's Preliminary Decision (radio buttons)
-            const preliminaryDecision = form.querySelector('input[name="preliminary-decision"]:checked');
-            if (!preliminaryDecision) {
-                const prelimRadios = form.querySelectorAll('input[name="preliminary-decision"]');
-                if (prelimRadios.length > 0) {
-                    const prelimFieldset = prelimRadios[0].closest('fieldset');
-                    if (prelimFieldset) {
-                        prelimFieldset.classList.add('fieldset-invalid');
-                        addGroupWarning(prelimFieldset);
-                        hasInvalid = true;
-                    }
-                }
-            } else {
-                const prelimFieldset = form.querySelector('input[name="preliminary-decision"]')?.closest('fieldset');
-                if (prelimFieldset) {
-                    prelimFieldset.classList.remove('fieldset-invalid');
-                    removeGroupWarning(prelimFieldset);
-                }
-            }
-            
-            // Validate Section 2: Was a CAR raised? (radio buttons)
-            const carRaised = form.querySelector('input[name="car-raised"]:checked');
-            if (!carRaised) {
-                // CAR raised is required - highlight the radio group
-                const carRaisedRadios = form.querySelectorAll('input[name="car-raised"]');
-                if (carRaisedRadios.length > 0) {
-                    const carRaisedFieldset = carRaisedRadios[0].closest('fieldset');
-                    if (carRaisedFieldset) {
-                        carRaisedFieldset.classList.add('fieldset-invalid');
-                        addGroupWarning(carRaisedFieldset);
-                        hasInvalid = true;
-                    }
-                }
-            } else {
-                // Clear invalid state if selection is made
-                const carRaisedFieldset = form.querySelector('input[name="car-raised"]')?.closest('fieldset');
-                if (carRaisedFieldset) {
-                    carRaisedFieldset.classList.remove('fieldset-invalid');
-                    removeGroupWarning(carRaisedFieldset);
-                }
-                // If Yes is selected, validate CAR Number - only if enabled
-                if (carRaised.value === 'yes') {
-                    const carNumber = form.querySelector('#car-number');
-                    if (carNumber && !carNumber.disabled) {
-                        const isEmpty = !carNumber.value || carNumber.value.trim() === '';
-                        if (isEmpty) {
-                            showFieldError(carNumber, 'This field is required');
-                            invalidFields.push(carNumber);
-                            hasInvalid = true;
-                        }
-                    }
-                }
-            }
-            
-            // Validate Section 3: Follow-up Required? (radio buttons)
-            const followUp = form.querySelector('input[name="follow-up"]:checked');
-            if (!followUp) {
-                const followUpRadios = form.querySelectorAll('input[name="follow-up"]');
-                if (followUpRadios.length > 0) {
-                    const followUpFieldset = followUpRadios[0].closest('fieldset');
-                    if (followUpFieldset) {
-                        followUpFieldset.classList.add('fieldset-invalid');
-                        addGroupWarning(followUpFieldset);
-                        hasInvalid = true;
-                    }
-                }
-            } else {
-                const followUpFieldset = form.querySelector('input[name="follow-up"]')?.closest('fieldset');
-                if (followUpFieldset) {
-                    followUpFieldset.classList.remove('fieldset-invalid');
-                    removeGroupWarning(followUpFieldset);
-                }
-                // If Yes is selected, validate Follow-up Type and Expected Date - only if enabled
-                if (followUp.value === 'yes') {
-                    const followUpType = form.querySelector('#follow-up-type');
-                    const followUpExpectedDate = form.querySelector('#follow-up-expected-date');
-                    
-                    if (followUpType && !followUpType.disabled) {
-                        const isEmpty = !followUpType.value || followUpType.value.trim() === '';
-                        if (isEmpty) {
-                            showFieldError(followUpType, 'This field is required');
-                            invalidFields.push(followUpType);
-                            hasInvalid = true;
-                        }
-                    }
-                    
-                    if (followUpExpectedDate && !followUpExpectedDate.disabled) {
-                        const isEmpty = !followUpExpectedDate.value || followUpExpectedDate.value.trim() === '';
-                        if (isEmpty) {
-                            showFieldError(followUpExpectedDate, 'This field is required');
-                            invalidFields.push(followUpExpectedDate);
-                            hasInvalid = true;
-                        }
-                    }
-                }
-            }
-            
-            // Validate Section 4.1: New NCR Number fields - required if Section 4 (Re-Inspection) is "No"
-            const reInspection = form.querySelector('input[name="re-inspection"]:checked');
-            if (reInspection && reInspection.value === 'no') {
-                const newNcrNumber = form.querySelector('#new-ncr-number');
-                const inspectorName = form.querySelector('#inspector-name');
-                const inspectorDate = form.querySelector('#inspector-date');
-                
-                if (newNcrNumber && !newNcrNumber.disabled) {
-                    const isEmpty = !newNcrNumber.value || newNcrNumber.value.trim() === '';
-                    if (isEmpty) {
-                        showFieldError(newNcrNumber, 'This field is required');
-                        invalidFields.push(newNcrNumber);
-                        hasInvalid = true;
-                    }
-                }
-                
-                if (inspectorName && !inspectorName.disabled) {
-                    const isEmpty = !inspectorName.value || inspectorName.value.trim() === '';
-                    if (isEmpty) {
-                        showFieldError(inspectorName, 'This field is required');
-                        invalidFields.push(inspectorName);
-                        hasInvalid = true;
-                    }
-                }
-                
-                if (inspectorDate && !inspectorDate.disabled) {
-                    const isEmpty = !inspectorDate.value || inspectorDate.value.trim() === '';
-                    if (isEmpty) {
-                        showFieldError(inspectorDate, 'This field is required');
-                        invalidFields.push(inspectorDate);
-                        hasInvalid = true;
-                    }
-                }
-            }
-            
-            // Validate Section 5: Operations Manager Sign-off
-            const opManagerName = form.querySelector('#op-manager-name');
-            const opManagerDate = form.querySelector('#op-manager-date');
-            if (opManagerName && !opManagerName.disabled) {
-                const isEmpty = !opManagerName.value || opManagerName.value.trim() === '';
-                if (isEmpty) {
-                    showFieldError(opManagerName, 'This field is required');
-                    invalidFields.push(opManagerName);
-                    hasInvalid = true;
-                }
-            }
-            if (opManagerDate && !opManagerDate.disabled) {
-                const isEmpty = !opManagerDate.value || opManagerDate.value.trim() === '';
-                if (isEmpty) {
-                    showFieldError(opManagerDate, 'This field is required');
-                    invalidFields.push(opManagerDate);
-                    hasInvalid = true;
-                }
-            }
-            
-            // Validate all other required fields (excluding radio buttons and disabled fields)
-            const requiredFields = form.querySelectorAll('input[required]:not([type="radio"]), textarea[required], select[required]');
-            requiredFields.forEach(field => {
-                // Skip if already validated above
-                if (field.id === 'car-number' || field.id === 'follow-up-type' || field.id === 'follow-up-expected-date' ||
-                    field.id === 'new-ncr-number' || field.id === 'inspector-name' || field.id === 'inspector-date' ||
-                    field.id === 'op-manager-name' || field.id === 'op-manager-date') {
-                    return;
-                }
-                
-                if (!field.disabled) {
-                    const isEmpty = !field.value || field.value.trim() === '';
-                    if (isEmpty) {
-                        showFieldError(field, 'This field is required');
-                        invalidFields.push(field);
-                        hasInvalid = true;
-                    }
-                }
-            });
-            
-            return hasInvalid;
-        }
-
-        function completeOperationsPortion() {
-            const form = document.getElementById('ncrForm');
-            if (!form) {
-                console.error('Form not found');
-                return;
-            }
-            
-            // First, clear any previous invalid states
-            const allFields = form.querySelectorAll('.is-invalid, .fieldset-invalid');
-            allFields.forEach(el => {
-                el.classList.remove('is-invalid', 'fieldset-invalid');
-                const errorElement = el.parentNode?.querySelector('.invalid-feedback');
-                if (errorElement) {
-                    errorElement.remove();
-                }
-            });
-            
-            // Also remove warning icons from groups
-            const allGroups = form.querySelectorAll('.group, fieldset');
-            allGroups.forEach(group => {
-                removeGroupWarning(group);
-            });
-            
-            // Check validation and highlight all invalid fields
-            const hasInvalidFields = highlightAllInvalidOperationsFields(form);
-            
-            if (hasInvalidFields) {
-                if (typeof showNotification === 'function') {
-                    showNotification('Please complete all required fields (highlighted in red) before proceeding.', 'error');
-                } else {
-                    alert('Please complete all required fields (highlighted in red) before proceeding.');
-                }
-                return;
-            }
-            
-            // All validations passed, show confirmation modal
-            showCompleteOperationsConfirm();
-        }
-
-        function showCompleteOperationsConfirm() {
-            const modal = document.getElementById('completeOperationsModal');
-            if (modal) {
-                modal.style.display = 'flex';
-                // Add Escape key listener
-                const escapeHandler = function(e) {
-                    if (e.key === 'Escape') {
-                        hideCompleteOperationsConfirm();
-                        document.removeEventListener('keydown', escapeHandler);
-                    }
-                };
-                document.addEventListener('keydown', escapeHandler);
-            }
-        }
-
-        function hideCompleteOperationsConfirm() {
-            const modal = document.getElementById('completeOperationsModal');
-            if (modal) {
-                modal.style.display = 'none';
-            }
-        }
-
-        function confirmCompleteOperations() {
-            // Get NCR number from the page
-            const ncrNumberElement = document.getElementById('ncr-number-display') || document.getElementById('ncr-number-display-duplicate');
-            const ncrNumber = ncrNumberElement ? ncrNumberElement.textContent.trim() : '';
-            
-            // Hide the modal
-            hideCompleteOperationsConfirm();
-            
-            // Store NCR number in sessionStorage to show notification on index.html
-            if (ncrNumber && ncrNumber !== '—') {
-                sessionStorage.setItem('completedOperationsNCRNumber', ncrNumber);
-            }
-            
-            // Navigate to index.html
-            window.location.href = 'index.html';
-        }
-
-        // Make function available globally
-        window.completeOperationsPortion = completeOperationsPortion;
-        window.showCompleteOperationsConfirm = showCompleteOperationsConfirm;
-        window.hideCompleteOperationsConfirm = hideCompleteOperationsConfirm;
-        window.confirmCompleteOperations = confirmCompleteOperations;
-    </script>
+    <script type="module" src="../scripts/pages/create.js"></script>
 </body>
 
 </html>

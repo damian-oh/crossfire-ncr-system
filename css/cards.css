@@ -1,0 +1,409 @@
+/* Cards, Statistics & Status Badges */
+
+/* Cards */
+.card {
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+}
+
+/* Ensure top border of the statistics card remains visible when clicked */
+.stats-card {
+    position: relative;
+    overflow: visible !important; /* prevent top border from being clipped */
+}
+
+.stats-card .stats-container .stat-item:focus,
+.stats-card .stats-container .stat-item:active,
+.stats-card .stats-container .clickable-stat:focus,
+.stats-card .stats-container .clickable-stat:active {
+    outline: none;
+}
+
+.stats-card .card-header,
+.stats-card .card-body {
+    position: relative;
+    z-index: 1;
+    overflow: visible;
+}
+
+.stats-card .card-body {
+    padding-top: 2rem; /* Extra padding to prevent clipping of transformed elements */
+}
+
+.stats-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--border-color);
+    z-index: 100; /* ensure it stays above focused tiles */
+    pointer-events: none;
+}
+
+/* Exception for notifications card to prevent clipping */
+.card.notifications-card {
+    overflow: visible;
+}
+
+.card-header {
+    background: var(--light-gray);
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin: 0;
+}
+
+/* Welcome header simplified styling */
+.welcome-title {
+    font-size: 1.5rem; /* slightly bigger */
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.welcome-header .help-icon {
+    color: var(--secondary-color);
+    cursor: help;
+}
+
+.welcome-header {
+    margin: 1.5rem 0 1.5rem 0; /* add space from notifications */
+}
+
+/* Speech bubble tooltip for welcome help icon */
+.help-icon {
+    position: relative;
+}
+
+.help-icon:hover::after,
+.help-icon:focus::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: 0;
+    top: 140%;
+    white-space: normal;
+    max-width: 800px; /* wider bubble */
+    min-width: 420px;
+    padding: 0.5rem 0.75rem;
+    background: #fff;
+    color: var(--dark-gray);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: var(--shadow-lg);
+    z-index: 1000;
+    font-size: 0.875rem; /* slightly smaller text */
+    font-weight: 400; /* unbold text */
+    line-height: 1.4;
+}
+
+.help-icon:hover::before,
+.help-icon:focus::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 120%;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid #fff; /* arrow color matches bubble background */
+    z-index: 1001;
+}
+
+.help-icon:focus { outline: none; }
+
+.card-body {
+    padding: 1.5rem;
+}
+
+/* Statistics Styles */
+.stats-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    max-width: 100%;
+    overflow: visible;
+    padding: 0.5rem 0; /* Add padding to prevent clipping of transformed elements */
+}
+
+.stat-item {
+    text-align: center;
+    flex: 1;
+    min-width: 160px;
+    max-width: 260px;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 1rem;
+    color: var(--medium-gray);
+    white-space: nowrap;
+}
+
+/* Status Badges */
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    width: 80px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.status-reinsp {
+    background: #e9ecef;
+    color: var(--medium-gray);
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+    width: auto;
+    min-width: 90px;
+    padding: 0.25rem 0.875rem;
+}
+
+.status-approved {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-rejected {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.status-in-progress {
+    background: #cce5ff;
+    color: var(--primary-color);
+}
+
+/* Additional Status Styles */
+.status-badge.status-submitted {
+    background: #cce5ff;
+    color: var(--primary-color);
+}
+
+/* Interactive Statistics Styles */
+.clickable-stat {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    padding: 0.5rem;
+    position: relative;
+}
+
+.clickable-stat:hover {
+    background: rgba(88, 151, 201, 0.1);
+    transform: translateY(-1px); /* Reduced transform to prevent clipping */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.clickable-stat.active {
+    background: rgba(88, 151, 201, 0.15);
+    border: 2px solid var(--secondary-color);
+    transform: translateY(-1px); /* Reduced transform to prevent clipping */
+    box-shadow: 0 4px 12px rgba(88, 151, 201, 0.2);
+}
+
+.clickable-stat.active::after {
+    content: '\2713';
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    background: var(--secondary-color);
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+/* Filter Status Display */
+.filter-status {
+    background: var(--light-gray);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin: 1rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    animation: slideDownFilter 0.3s ease-out;
+}
+
+.filter-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+.filter-indicator i {
+    color: var(--secondary-color);
+}
+
+.btn-clear-filter {
+    background: none;
+    border: none;
+    color: var(--medium-gray);
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+}
+
+.btn-clear-filter:hover {
+    background: rgba(220, 53, 69, 0.1);
+    color: var(--danger-color);
+    transform: scale(1.1);
+}
+
+.btn-clear-filter:focus {
+    outline: 2px solid var(--danger-color);
+    outline-offset: 2px;
+}
+
+@keyframes slideDownFilter {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Status Badge Updates */
+.status-active {
+    background: #cce5ff;
+    color: var(--primary-color);
+}
+
+.status-closed {
+    background: #d4edda;
+    color: #155724;
+}
+
+/* Notification container and display fixes */
+#notifications-container {
+    width: 100%;
+    max-width: none;
+    overflow: visible;
+    box-sizing: border-box;
+}
+
+#notifications-container .notification {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    position: relative;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    overflow: visible;
+    transform: translateX(0) !important;
+    opacity: 1 !important;
+}
+
+#notifications-container .notification > div {
+    flex: 1;
+    min-width: 0;
+    word-wrap: break-word;
+}
+
+#notifications-container .notification i {
+    flex-shrink: 0;
+    min-width: 1rem;
+    font-size: 1rem;
+}
+
+#notifications-container .notification .notification-close {
+    flex-shrink: 0;
+    min-width: 2rem;
+    height: 2rem;
+}
+
+#notifications-container .notification.hidden {
+    display: none;
+}
+
+/* No notifications message styling */
+.no-notifications-message {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background: rgba(248, 249, 250, 0.95);
+    color: var(--medium-gray);
+    border-left: 4px solid var(--medium-gray);
+    border-radius: 8px;
+    font-style: italic;
+    text-align: center;
+    justify-content: center;
+}
+
+.no-notifications-message i {
+    flex-shrink: 0;
+    min-width: 1rem;
+    font-size: 1rem;
+    opacity: 0.7;
+}
+
+.no-notifications-message div {
+    flex: 1;
+    min-width: 0;
+    word-wrap: break-word;
+}
+
+/* Dashboard Stats Container Adjustments
+ * (Extracted from eg/index.html and op/index.html inline styles) */
+#eg-stats-container .stat-item {
+    flex: 1 1 280px;
+    max-width: 340px;
+}
+
+#eg-stats-container .stat-label {
+    white-space: nowrap;
+}

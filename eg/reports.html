@@ -7,75 +7,31 @@
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
-<body>
+<body data-role="eg">
     <!-- Header -->
-    <header class="header" role="banner">
-        <h1>
-            <div class="logo" aria-label="CrossFire Logo">
-                <img src="../assets/logo/crossfire-logo.PNG" alt="CrossFire Logo">
-            </div>
-            CrossFire NCR System
-        </h1>
-        <div class="user-info">
-            <span class="user-role">Engineering Manager</span>
-            <span class="user-name">Alex Smith</span>
-        </div>
-    </header>
+    <div id="app-header"></div>
 
     <!-- Navigation -->
-    <nav class="nav" role="navigation" aria-label="Main navigation">
-        <ul class="nav-list">
-            <li class="nav-item">
-                <a href="index.html" class="nav-link">
-                    <i class="fas fa-tachometer-alt" aria-hidden="true"></i>
-                    <span>Dashboard</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="create.html" class="nav-link">
-                    <i class="fas fa-check-circle" aria-hidden="true"></i>
-                    <span>Engineering Actions</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="communications.html" class="nav-link">
-                    <i class="fas fa-comments" aria-hidden="true"></i>
-                    <span>Communications</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="reports.html" class="nav-link active" aria-current="page">
-                    <i class="fas fa-chart-bar" aria-hidden="true"></i>
-                    <span>Reports</span>
-                </a>
-            </li>
-        </ul>
-        <div class="nav-logout">
-            <a href="../login.html" class="nav-logout-btn" aria-label="Logout">
-                <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
-                <span>Logout</span>
-            </a>
-        </div>
-    </nav>
+    <div id="app-nav"></div>
 
     <!-- Main Content -->
     <main id="main-content" class="container" role="main">
         <!-- 1. Report Generation -->
         <div class="card">
             <div class="card-header">
-                <div class="d-flex" style="justify-content: space-between; align-items: center; width: 100%;">
-                    <h3 class="card-title" style="margin: 0;">Report Generation</h3>
-                    <div class="d-flex gap-2" style="align-items: center;">
-                        <button class="btn btn-primary" onclick="showSelectNCRModal()" aria-label="Select NCR">
+                <div class="d-flex justify-between align-items-center w-full">
+                    <h3 class="card-title m-0">Report Generation</h3>
+                    <div class="d-flex gap-2 align-items-center">
+                        <button class="btn btn-primary" data-action="showSelectNCRModal" aria-label="Select NCR">
                             <i class="fas fa-list" aria-hidden="true"></i> Select NCR
                         </button>
-                        <button class="btn btn-primary" onclick="generatePDFReport()" aria-label="Export to PDF">
+                        <button class="btn btn-primary" data-action="generatePDFReport" aria-label="Export to PDF">
                             <i class="fas fa-file-pdf" aria-hidden="true"></i> Export to PDF
                         </button>
-                        <button class="btn btn-primary" onclick="generateExcelReport()" aria-label="Export log to Excel">
+                        <button class="btn btn-primary" data-action="generateExcelReport" aria-label="Export log to Excel">
                             <i class="fas fa-file-excel" aria-hidden="true"></i> Export Log to Excel
                         </button>
-                        <button type="button" class="btn btn-outline" id="report-generation-toggle" onclick="toggleReportGenerationSection()" aria-expanded="true" aria-controls="report-generation-content" aria-label="Collapse Report Generation section">
+                        <button type="button" class="btn btn-outline" id="report-generation-toggle" data-action="toggleReportGenerationSection" aria-expanded="true" aria-controls="report-generation-content" aria-label="Collapse Report Generation section">
                             <i class="fas fa-chevron-up" aria-hidden="true"></i>
                         </button>
                     </div>
@@ -84,9 +40,9 @@
             <div id="report-generation-content" class="collapsible show">
                 <div class="card-body">
                     <!-- Selected NCR Label -->
-                    <div id="selected-ncr-label" style="display: none; margin-bottom: 1rem; padding: 0.75rem 1rem; background: rgba(23, 52, 81, 0.1); border-left: 4px solid var(--primary-color); border-radius: 4px;">
-                        <strong style="color: var(--primary-color);">Selected NCR: </strong>
-                        <span id="selected-ncr-number" style="color: var(--dark-gray); font-weight: 600;"></span>
+                    <div id="selected-ncr-label" class="hidden selected-ncr-banner">
+                        <strong class="text-primary">Selected NCR: </strong>
+                        <span id="selected-ncr-number" class="text-dark"></span>
                     </div>
                     <div class="report-generation-section">
                         <div class="report-type-section">
@@ -104,77 +60,77 @@
                         </div>
                     </div>
                     <div class="report-summary-section">
-                        <div class="report-type-section" style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
-                            <h4 style="margin: 0;">Quality Inspector Summary</h4>
-                            <button type="button" class="btn btn-outline" id="qa-report-summary-toggle" onclick="toggleQAReportSummarySection()" aria-expanded="false" aria-controls="qa-report-summary-content" aria-label="Expand Quality Inspector Summary section" style="padding: 0.25rem 0.5rem; font-size: 0.875rem;">
+                        <div class="report-type-section summary-header">
+                            <h4 class="m-0">Quality Inspector Summary</h4>
+                            <button type="button" class="btn btn-outline btn-sm" id="qa-report-summary-toggle" data-action="toggleQAReportSummarySection" aria-expanded="false" aria-controls="qa-report-summary-content" aria-label="Expand Quality Inspector Summary section">
                                 <i class="fas fa-chevron-down" aria-hidden="true"></i>
                             </button>
                         </div>
-                        <div class="filter-section" style="margin-top: 0.75rem; width: 100%; display: block; margin-right: 0;">
+                        <div class="filter-section summary-filter-section">
                             <div id="qa-report-summary-content" class="collapsible">
-                                <div class="filter-section-content" style="display: flex; flex-direction: column; gap: 0.75rem; width: 100%;">
-                                    <div class="summary-columns" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; width: 100%;">
-                                        <div class="summary-column" style="display: flex; flex-direction: column; gap: 0.5rem;">
-                                            <div style="display: flex; gap: 0.35rem;">
-                                                <strong style="min-width: 240px; color: var(--primary-color);">Process:</strong>
-                                                <span id="qa-report-summary-process" style="color: #000000;">—</span>
+                                <div class="filter-section-content summary-content">
+                                    <div class="summary-columns summary-grid-2col">
+                                        <div class="summary-column summary-column-flex">
+                                            <div class="summary-row-item">
+                                                <strong class="summary-label">Process:</strong>
+                                                <span id="qa-report-summary-process" class="text-dark">—</span>
                                             </div>
-                                            <div style="display: flex; gap: 0.35rem;">
-                                                <strong style="min-width: 240px; color: var(--primary-color);">Supplier:</strong>
-                                                <span id="qa-report-summary-supplier" style="color: #000000;">—</span>
+                                            <div class="summary-row-item">
+                                                <strong class="summary-label">Supplier:</strong>
+                                                <span id="qa-report-summary-supplier" class="text-dark">—</span>
                                             </div>
-                                            <div style="display: flex; gap: 0.35rem;">
-                                                <strong style="min-width: 240px; color: var(--primary-color);">Sales Order:</strong>
-                                                <span id="qa-report-summary-sales-order" style="color: #000000;">—</span>
+                                            <div class="summary-row-item">
+                                                <strong class="summary-label">Sales Order:</strong>
+                                                <span id="qa-report-summary-sales-order" class="text-dark">—</span>
                                             </div>
-                                            <div style="display: flex; gap: 0.35rem;">
-                                                <strong style="min-width: 240px; color: var(--primary-color);">Qty Received:</strong>
-                                                <span id="qa-report-summary-qty-received" style="color: #000000;">—</span>
+                                            <div class="summary-row-item">
+                                                <strong class="summary-label">Qty Received:</strong>
+                                                <span id="qa-report-summary-qty-received" class="text-dark">—</span>
                                             </div>
-                                            <div style="display: flex; gap: 0.35rem;">
-                                                <strong style="min-width: 240px; color: var(--primary-color);">QA Rep Name:</strong>
-                                                <span id="qa-report-summary-rep" style="color: #000000;">—</span>
+                                            <div class="summary-row-item">
+                                                <strong class="summary-label">QA Rep Name:</strong>
+                                                <span id="qa-report-summary-rep" class="text-dark">—</span>
                                             </div>
                                         </div>
-                                        <div class="summary-column" style="display: flex; flex-direction: column; gap: 0.5rem;">
-                                            <div style="display: flex; gap: 0.35rem;">
-                                                <strong style="min-width: 240px; color: var(--primary-color);">Item Marked:</strong>
-                                                <span id="qa-report-summary-item" style="color: #000000;">—</span>
+                                        <div class="summary-column summary-column-flex">
+                                            <div class="summary-row-item">
+                                                <strong class="summary-label">Item Marked:</strong>
+                                                <span id="qa-report-summary-item" class="text-dark">—</span>
                                             </div>
-                                            <div style="display: flex; gap: 0.35rem;">
-                                                <strong style="min-width: 240px; color: var(--primary-color);">PO/Prod No.:</strong>
-                                                <span id="qa-report-summary-po" style="color: #000000;">—</span>
+                                            <div class="summary-row-item">
+                                                <strong class="summary-label">PO/Prod No.:</strong>
+                                                <span id="qa-report-summary-po" class="text-dark">—</span>
                                             </div>
-                                            <div style="display: flex; gap: 0.35rem;">
-                                                <strong style="min-width: 240px; color: var(--primary-color);">Evidence:</strong>
-                                                <span id="qa-report-summary-evidence" style="color: #000000;">—</span>
+                                            <div class="summary-row-item">
+                                                <strong class="summary-label">Evidence:</strong>
+                                                <span id="qa-report-summary-evidence" class="text-dark">—</span>
                                             </div>
-                                            <div style="display: flex; gap: 0.35rem;">
-                                                <strong style="min-width: 240px; color: var(--primary-color);">Qty Defective:</strong>
-                                                <span id="qa-report-summary-qty-defective" style="color: #000000;">—</span>
+                                            <div class="summary-row-item">
+                                                <strong class="summary-label">Qty Defective:</strong>
+                                                <span id="qa-report-summary-qty-defective" class="text-dark">—</span>
                                             </div>
-                                            <div style="display: flex; gap: 0.35rem;">
-                                                <strong style="min-width: 240px; color: var(--primary-color);">QA Date:</strong>
-                                                <span id="qa-report-summary-date" style="color: #000000;">—</span>
+                                            <div class="summary-row-item">
+                                                <strong class="summary-label">QA Date:</strong>
+                                                <span id="qa-report-summary-date" class="text-dark">—</span>
                                             </div>
                                         </div>
                                     </div>
-                                    <div style="display: flex; gap: 0.35rem; border-top: 1px solid var(--border-color); padding-top: 0.5rem;">
-                                        <strong style="min-width: 240px; color: var(--primary-color);">Item Description:</strong>
-                                        <div id="qa-report-summary-item-description" style="color: #000000; flex: 1;">—</div>
+                                    <div class="summary-row-item summary-border-top">
+                                        <strong class="summary-label">Item Description:</strong>
+                                        <div id="qa-report-summary-item-description" class="text-dark summary-value-flex">—</div>
                                     </div>
-                                    <div style="display: flex; gap: 0.35rem;">
-                                        <strong style="min-width: 240px; color: var(--primary-color);">Defect Description:</strong>
-                                        <div id="qa-report-summary-defect-description" style="color: #000000; flex: 1;">—</div>
+                                    <div class="summary-row-item">
+                                        <strong class="summary-label">Defect Description:</strong>
+                                        <div id="qa-report-summary-defect-description" class="text-dark summary-value-flex">—</div>
                                     </div>
-                                    <div class="summary-row" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem;">
-                                        <div style="display: flex; gap: 0.35rem;">
-                                            <strong style="min-width: 240px; color: var(--primary-color);">Quality Inspector Name:</strong>
-                                            <div id="qa-report-summary-quality-name" style="color: #000000; flex: 1;">—</div>
+                                    <div class="summary-row summary-grid-2col">
+                                        <div class="summary-row-item">
+                                            <strong class="summary-label">Quality Inspector Name:</strong>
+                                            <div id="qa-report-summary-quality-name" class="text-dark summary-value-flex">—</div>
                                         </div>
-                                        <div style="display: flex; gap: 0.35rem;">
-                                            <strong style="min-width: 240px; color: var(--primary-color);">Completion Date:</strong>
-                                            <div id="qa-report-summary-completion-date" style="color: #000000; flex: 1;">—</div>
+                                        <div class="summary-row-item">
+                                            <strong class="summary-label">Completion Date:</strong>
+                                            <div id="qa-report-summary-completion-date" class="text-dark summary-value-flex">—</div>
                                         </div>
                                     </div>
                                 </div>
@@ -182,65 +138,65 @@
                         </div>
                     </div>
                     <div class="report-summary-section">
-                        <div class="report-type-section" style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
-                            <h4 style="margin: 0;">Engineering Manager Summary</h4>
-                            <button type="button" class="btn btn-outline" id="eg-report-summary-toggle" onclick="toggleEngineeringReportSummarySection()" aria-expanded="false" aria-controls="eg-report-summary-content" aria-label="Expand Engineering Manager Summary section" style="padding: 0.25rem 0.5rem; font-size: 0.875rem;">
+                        <div class="report-type-section summary-header">
+                            <h4 class="m-0">Engineering Manager Summary</h4>
+                            <button type="button" class="btn btn-outline btn-sm" id="eg-report-summary-toggle" data-action="toggleEngineeringReportSummarySection" aria-expanded="false" aria-controls="eg-report-summary-content" aria-label="Expand Engineering Manager Summary section">
                                 <i class="fas fa-chevron-down" aria-hidden="true"></i>
                             </button>
                         </div>
-                        <div class="filter-section" style="margin-top: 0.75rem; width: 100%; display: block; margin-right: 0;">
+                        <div class="filter-section summary-filter-section">
                             <div id="eg-report-summary-content" class="collapsible">
-                                <div class="filter-section-content" style="display: flex; flex-direction: column; gap: 0.75rem; width: 100%;">
-                                    <div class="summary-columns" style="display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 1.5rem; width: 100%;">
-                                        <div class="summary-column" style="display: flex; flex-direction: column; gap: 0.5rem;">
-                                            <div style="display: flex; gap: 0.35rem;">
-                                                <strong style="min-width: 240px; color: var(--primary-color);">Review by CF Engineering:</strong>
-                                                <span id="eg-report-summary-review" style="color: #000000;">—</span>
+                                <div class="filter-section-content summary-content">
+                                    <div class="summary-columns summary-grid-1col">
+                                        <div class="summary-column summary-column-flex">
+                                            <div class="summary-row-item">
+                                                <strong class="summary-label">Review by CF Engineering:</strong>
+                                                <span id="eg-report-summary-review" class="text-dark">—</span>
                                             </div>
-                                            <div style="display: flex; gap: 0.35rem;">
-                                                <strong style="min-width: 240px; color: var(--primary-color);">Disposition:</strong>
-                                                <span id="eg-report-summary-disposition" style="color: #000000;">—</span>
+                                            <div class="summary-row-item">
+                                                <strong class="summary-label">Disposition:</strong>
+                                                <span id="eg-report-summary-disposition" class="text-dark">—</span>
                                             </div>
-                                            <div style="display: flex; gap: 0.35rem;">
-                                                <strong style="min-width: 240px; color: var(--primary-color);">Customer Notification:</strong>
-                                                <span id="eg-report-summary-customer-notification" style="color: #000000;">—</span>
+                                            <div class="summary-row-item">
+                                                <strong class="summary-label">Customer Notification:</strong>
+                                                <span id="eg-report-summary-customer-notification" class="text-dark">—</span>
                                             </div>
-                                            <div style="display: flex; gap: 0.35rem;">
-                                                <strong style="min-width: 240px; color: var(--primary-color);">Drawing Update:</strong>
-                                                <span id="eg-report-summary-drawing-update" style="color: #000000;">—</span>
+                                            <div class="summary-row-item">
+                                                <strong class="summary-label">Drawing Update:</strong>
+                                                <span id="eg-report-summary-drawing-update" class="text-dark">—</span>
                                             </div>
-                                            <div class="summary-columns" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; width: 100%;">
-                                                <div style="display: flex; gap: 0.35rem;">
-                                                    <strong style="min-width: 240px; color: var(--primary-color);">Original Rev. No.:</strong>
-                                                    <span id="eg-report-summary-original-rev" style="color: #000000;">—</span>
+                                            <div class="summary-columns summary-grid-2col">
+                                                <div class="summary-row-item">
+                                                    <strong class="summary-label">Original Rev. No.:</strong>
+                                                    <span id="eg-report-summary-original-rev" class="text-dark">—</span>
                                                 </div>
-                                                <div style="display: flex; gap: 0.35rem;">
-                                                    <strong style="min-width: 240px; color: var(--primary-color);">Updated Rev. No.:</strong>
-                                                    <span id="eg-report-summary-updated-rev" style="color: #000000;">—</span>
+                                                <div class="summary-row-item">
+                                                    <strong class="summary-label">Updated Rev. No.:</strong>
+                                                    <span id="eg-report-summary-updated-rev" class="text-dark">—</span>
                                                 </div>
                                             </div>
-                                            <div class="summary-columns" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; width: 100%;">
-                                                <div style="display: flex; gap: 0.35rem;">
-                                                    <strong style="min-width: 240px; color: var(--primary-color);">Revision Date:</strong>
-                                                    <span id="eg-report-summary-revision-date" style="color: #000000;">—</span>
+                                            <div class="summary-columns summary-grid-2col">
+                                                <div class="summary-row-item">
+                                                    <strong class="summary-label">Revision Date:</strong>
+                                                    <span id="eg-report-summary-revision-date" class="text-dark">—</span>
                                                 </div>
-                                                <div style="display: flex; gap: 0.35rem;">
-                                                    <strong style="min-width: 240px; color: var(--primary-color);">Name of Engineer:</strong>
-                                                    <span id="eg-report-summary-engineer-name" style="color: #000000;">—</span>
+                                                <div class="summary-row-item">
+                                                    <strong class="summary-label">Name of Engineer:</strong>
+                                                    <span id="eg-report-summary-engineer-name" class="text-dark">—</span>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div style="display: flex; gap: 0.35rem; border-top: 1px solid var(--border-color); padding-top: 0.5rem;"></div>
+                                    <div class="summary-row-item summary-border-top"></div>
                                     </div>
-                                    <div class="summary-row" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem;">
-                                        <div style="display: flex; gap: 0.35rem;">
-                                            <strong style="min-width: 240px; color: var(--primary-color);">Engineering Manager Name:</strong>
-                                            <div id="eg-report-summary-manager-name" style="color: #000000; flex: 1;">—</div>
+                                    <div class="summary-row summary-grid-2col">
+                                        <div class="summary-row-item">
+                                            <strong class="summary-label">Engineering Manager Name:</strong>
+                                            <div id="eg-report-summary-manager-name" class="text-dark summary-value-flex">—</div>
                                         </div>
-                                        <div style="display: flex; gap: 0.35rem;">
-                                            <strong style="min-width: 240px; color: var(--primary-color);">Completion Date:</strong>
-                                            <div id="eg-report-summary-completion-date" style="color: #000000; flex: 1;">—</div>
+                                        <div class="summary-row-item">
+                                            <strong class="summary-label">Completion Date:</strong>
+                                            <div id="eg-report-summary-completion-date" class="text-dark summary-value-flex">—</div>
                                         </div>
                                     </div>
                                 </div>
@@ -254,16 +210,16 @@
         <!-- 2. Summary Dashboard -->
         <div class="card">
             <div class="card-header">
-                <div class="d-flex" style="justify-content: space-between; align-items: center; width: 100%;">
-                    <h3 class="card-title" style="margin: 0;">Summary Dashboard</h3>
-                    <div class="d-flex gap-2" style="align-items: center;">
-                        <button class="btn btn-primary" onclick="exportAllToExcel()" aria-label="Export NCR data">
+                <div class="d-flex justify-between align-items-center w-full">
+                    <h3 class="card-title m-0">Summary Dashboard</h3>
+                    <div class="d-flex gap-2 align-items-center">
+                        <button class="btn btn-primary" data-action="exportAllToExcel" aria-label="Export NCR data">
                             <i class="fas fa-file-excel" aria-hidden="true"></i> Export NCR Data
                         </button>
-                        <button class="btn btn-outline" onclick="refreshDashboard()" aria-label="Refresh dashboard">
+                        <button class="btn btn-outline" data-action="refreshDashboard" aria-label="Refresh dashboard">
                             <i class="fas fa-sync-alt" aria-hidden="true"></i> Refresh
                         </button>
-                        <button type="button" class="btn btn-outline" id="dashboard-toggle" onclick="toggleDashboardSection()" aria-expanded="false" aria-controls="dashboard-section-content" aria-label="Expand Summary Dashboard section">
+                        <button type="button" class="btn btn-outline" id="dashboard-toggle" data-action="toggleDashboardSection" aria-expanded="false" aria-controls="dashboard-section-content" aria-label="Expand Summary Dashboard section">
                             <i class="fas fa-chevron-down" aria-hidden="true"></i>
                         </button>
                     </div>
@@ -272,7 +228,7 @@
             <div id="dashboard-section-content" class="collapsible">
                 <div class="card-body">
                 <!-- KPIs / Statistics Cards -->
-                    <div class="stats-grid" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem;">
+                    <div class="stats-grid stats-grid-5col">
                         <div class="stat-card">
                             <div class="stat-icon">
                                 <i class="fas fa-file-alt" aria-hidden="true"></i>
@@ -283,38 +239,38 @@
                             </div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-icon" style="background: var(--warning-color);">
+                            <div class="stat-icon stat-icon-warning">
                                 <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
                             </div>
                             <div class="stat-content">
-                                <div class="stat-number" id="active-ncrs" style="color: var(--warning-color);">10</div>
+                                <div class="stat-number stat-number-warning" id="active-ncrs">10</div>
                                 <div class="stat-label">Active</div>
                             </div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-icon" style="background: var(--success-color);">
+                            <div class="stat-icon stat-icon-success">
                                 <i class="fas fa-check-circle" aria-hidden="true"></i>
                             </div>
                             <div class="stat-content">
-                                <div class="stat-number" id="closed-ncrs" style="color: var(--success-color);">7</div>
+                                <div class="stat-number stat-number-success" id="closed-ncrs">7</div>
                                 <div class="stat-label">Closed</div>
                             </div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-icon" style="background: var(--info-color);">
+                            <div class="stat-icon stat-icon-info">
                                 <i class="fas fa-edit" aria-hidden="true"></i>
                             </div>
                             <div class="stat-content">
-                                <div class="stat-number" id="reinspection-ncrs" style="color: var(--info-color);">3</div>
+                                <div class="stat-number stat-number-info" id="reinspection-ncrs">3</div>
                                 <div class="stat-label">Re-Inspection</div>
                             </div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-icon" style="background: #d68910; filter: none; opacity: 1;">
-                                <i class="fas fa-clock" aria-hidden="true" style="filter: none; opacity: 1; color: #ffffff;"></i>
+                            <div class="stat-icon stat-icon-closing">
+                                <i class="fas fa-clock" aria-hidden="true"></i>
                             </div>
                             <div class="stat-content">
-                                <div class="stat-number" id="closing-requested-ncrs" style="color: #856404;">5</div>
+                                <div class="stat-number stat-number-closing" id="closing-requested-ncrs">5</div>
                                 <div class="stat-label">Closing Requested</div>
                             </div>
                         </div>
@@ -324,20 +280,20 @@
                     <div class="filter-section">
                         <div class="filter-section-header">
                             <h4 class="filter-section-title">Filter Controls</h4>
-                            <div style="display: flex; flex-direction: column; gap: 1rem; flex: 1;">
+                            <div class="filter-columns">
                                 <!-- Row 1: Date From, Date To, Status -->
                                 <div class="filter-controls-row">
                                     <div class="form-group">
                                         <label for="filter-date-from" class="form-label">Date From</label>
-                                        <input type="date" id="filter-date-from" class="form-control" onchange="applyFilters()">
+                                        <input type="date" id="filter-date-from" class="form-control" data-action="applyFilters">
                                     </div>
                                     <div class="form-group">
                                         <label for="filter-date-to" class="form-label">Date To</label>
-                                        <input type="date" id="filter-date-to" class="form-control" onchange="applyFilters()">
+                                        <input type="date" id="filter-date-to" class="form-control" data-action="applyFilters">
                                     </div>
                                     <div class="form-group">
                                         <label for="filter-status" class="form-label">Status</label>
-                                        <select id="filter-status" class="form-control" onchange="applyFilters()">
+                                        <select id="filter-status" class="form-control" data-action="applyFilters">
                                             <option value="">All Status</option>
                                             <option value="active">Active</option>
                                             <option value="closed">Closed</option>
@@ -350,21 +306,21 @@
                                 <div class="filter-controls-row">
                                     <div class="form-group">
                                         <label for="filter-supplier" class="form-label">Supplier</label>
-                                        <select id="filter-supplier" class="form-control" onchange="applyFilters()">
+                                        <select id="filter-supplier" class="form-control" data-action="applyFilters">
                                             <option value="">All Suppliers</option>
                                         </select>
                                     </div>
                                     <div class="form-group">
                                         <label for="filter-department" class="form-label">Department</label>
-                                        <select id="filter-department" class="form-control" onchange="applyFilters()">
+                                        <select id="filter-department" class="form-control" data-action="applyFilters">
                                             <option value="">All Departments</option>
                                             <option value="quality">Quality</option>
                                             <option value="engineering">Engineering</option>
                                             <option value="operations">Operations</option>
                                         </select>
                                     </div>
-                                    <div class="form-group" style="display: flex; align-items: flex-end;">
-                                        <button class="btn btn-outline" onclick="clearFilters()" aria-label="Clear all filters" style="white-space: nowrap;">
+                                    <div class="form-group align-end">
+                                        <button class="btn btn-outline" data-action="clearFilters" aria-label="Clear all filters">
                                             <i class="fas fa-times" aria-hidden="true"></i> Clear All
                                         </button>
                                     </div>
@@ -400,24 +356,24 @@
     </main>
 
     <!-- Select NCR Modal -->
-    <div id="selectNCRModal" class="modal-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 2000; align-items: center; justify-content: center; flex-direction: column;" onclick="closeSelectNCRModal(event)">
-        <div class="modal-content" style="background: white; padding: 2rem; border-radius: 8px; max-width: 700px; width: 90%; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);" onclick="event.stopPropagation()">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-                <h3 style="margin: 0; color: var(--primary-color);">Select NCR to Generate Reports</h3>
-                <button type="button" class="btn btn-outline" onclick="closeSelectNCRModal(event)" aria-label="Close modal" style="padding: 0.5rem; min-width: auto;">
+    <div id="selectNCRModal" class="modal-overlay hidden" data-action="closeSelectNCRModal">
+        <div class="modal-content modal-lg" data-action-stop-propagation>
+            <div class="modal-header">
+                <h3 class="text-primary m-0">Select NCR to Generate Reports</h3>
+                <button type="button" class="btn btn-outline btn-icon" data-action="closeSelectNCRModal" aria-label="Close modal">
                     <i class="fas fa-times" aria-hidden="true"></i>
                 </button>
             </div>
-            
+
             <!-- Search Input -->
-            <div class="form-group" style="margin-bottom: 1rem;">
+            <div class="form-group mb-3">
                 <label for="ncr-search" class="form-label">Search by NCR Number</label>
-                <input type="text" id="ncr-search" class="form-control" placeholder="Enter NCR number..." oninput="filterNCRList()" onkeydown="handleNCRSearchKeydown(event)">
+                <input type="text" id="ncr-search" class="form-control" placeholder="Enter NCR number..." data-action="filterNCRList">
             </div>
-            
+
             <!-- NCR List -->
-            <div id="ncr-list-container" style="max-height: 400px; overflow-y: auto; margin-bottom: 1rem; border: 1px solid var(--border-color); border-radius: 4px;">
-                <table class="table" style="margin: 0;">
+            <div id="ncr-list-container" class="modal-list-container">
+                <table class="table m-0">
                     <thead>
                         <tr>
                             <th>NCR Number</th>
@@ -431,17 +387,17 @@
                     </tbody>
                 </table>
             </div>
-            
+
             <!-- Pagination -->
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
-                <div style="color: var(--medium-gray); font-size: 0.9rem;">
+            <div class="modal-pagination">
+                <div class="pagination-info-text">
                     <span id="ncr-pagination-info">Showing 0-0 of 0</span>
                 </div>
-                <div style="display: flex; gap: 0.5rem;">
-                    <button type="button" class="btn btn-outline" id="ncr-prev-btn" onclick="changeNCRPage(-1)" disabled>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-outline" id="ncr-prev-btn" data-action="changeNCRPage" data-arg="-1" disabled>
                         <i class="fas fa-chevron-left" aria-hidden="true"></i> Previous
                     </button>
-                    <button type="button" class="btn btn-outline" id="ncr-next-btn" onclick="changeNCRPage(1)" disabled>
+                    <button type="button" class="btn btn-outline" id="ncr-next-btn" data-action="changeNCRPage" data-arg="1" disabled>
                         Next <i class="fas fa-chevron-right" aria-hidden="true"></i>
                     </button>
                 </div>
@@ -450,18 +406,6 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-    <script src="../scripts/reports.js"></script>
-    <script src="../scripts/main.js"></script>
-    <script>
-        // Close modal on Escape key
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') {
-                const modal = document.getElementById('selectNCRModal');
-                if (modal && modal.style.display === 'flex') {
-                    closeSelectNCRModal(event);
-                }
-            }
-        });
-    </script>
+    <script type="module" src="../scripts/pages/reports.js"></script>
 </body>
 </html>

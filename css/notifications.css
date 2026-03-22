@@ -1,0 +1,190 @@
+/* Notifications */
+
+/* Static Notifications (in cards) */
+.notification {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    transition: all 0.3s ease;
+    width: 100%;
+    min-width: 0; /* Allow flex items to shrink */
+    box-sizing: border-box;
+}
+
+/* Dynamic Notifications (from button clicks) */
+.notification.dynamic {
+    position: fixed;
+    top: 100px; /* Position below header */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 600px;
+    z-index: 1050; /* Above header but below modals */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    animation: slideDown 0.3s ease-out;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+.notification-close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 4px;
+    opacity: 0.7;
+    transition: all 0.2s ease;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notification-close:hover {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.1);
+    transform: scale(1.1);
+}
+
+.notification-close:focus {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.notification.hidden {
+    display: none;
+}
+
+.notification.fade-out {
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.notification.dynamic.fade-out {
+    transform: translateX(-50%) translateY(-20px);
+}
+
+.notification:not(.dynamic).fade-out {
+    transform: translateX(-100%);
+}
+
+.notification.fade-in {
+    opacity: 1;
+    transform: translateX(0);
+    animation: fadeInOnly 0.3s ease-out;
+}
+
+@keyframes fadeInOnly {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.notification.dynamic.fade-in {
+    transform: translateX(-50%) translateY(0);
+    animation: slideDown 0.3s ease-out;
+}
+
+
+/* Notification Actions */
+.notification-actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.notification-actions .btn {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.notification-success {
+    background: rgba(212, 237, 218, 0.95);
+    color: #155724;
+    border-left: 4px solid var(--success-color);
+}
+
+.notification-warning {
+    background: rgba(255, 243, 205, 0.95);
+    color: #856404;
+    border-left: 4px solid var(--warning-color);
+}
+
+.notification-error {
+    background: rgba(248, 215, 218, 0.95);
+    color: #721c24;
+    border-left: 4px solid var(--danger-color);
+}
+
+.notification-info {
+    background: rgba(204, 229, 255, 0.95);
+    color: var(--primary-color);
+    border-left: 4px solid var(--info-color);
+}
+
+/* Email Notification */
+.email-notification {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+.email-form {
+    display: flex;
+    gap: 2rem;
+    align-items: start;
+}
+
+.email-input {
+    flex: 1;
+    min-width: 0;
+}
+
+.email-input .form-label {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.email-input .form-control {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.email-form .btn {
+    margin-top: 1.5rem;
+    align-self: flex-start;
+}
+
+/* Ensure notification content can expand */
+.notification div {
+    flex: 1;
+    min-width: 0;
+    word-wrap: break-word;
+}

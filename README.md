@@ -1,6 +1,6 @@
 # CrossFire NCR System
 
-A web-based Non-Conformance Report (NCR) management system for tracking and managing quality issues throughout the manufacturing and supply chain process. (Project folder: ByteForce-website.)
+A web-based Non-Conformance Report (NCR) management system for tracking and managing quality issues throughout the manufacturing and supply chain process.
 
 ## Overview
 
@@ -23,65 +23,88 @@ The CrossFire NCR System is a comprehensive quality management application that 
 
 ## Technology Stack
 
-- **Frontend**: HTML5, CSS3, JavaScript (ES6+)
+- **Frontend**: HTML5, CSS3, JavaScript (ES6 Modules)
 - **Libraries**:
   - [Chart.js](https://www.chartjs.org/) v4.4.0 - Data visualization
   - [jsPDF](https://github.com/parallax/jsPDF) v2.5.1 - PDF generation
   - [Font Awesome](https://fontawesome.com/) v6.0.0 - Icons
+- **No build tools required** - Uses native ES6 modules
 
 ## Project Structure
 
 ```
-ByteForce-website/
-├── assets/
-│   ├── logo/              # Application logos
-│   └── git-management/    # Git-related files
-├── backup_pages/          # Backup HTML files
-├── css/
-│   └── styles.css         # Main stylesheet
+crossfire-ncr-system/
+├── components/                    # Shared HTML partials & loader
+│   ├── header.html               # Shared header markup
+│   ├── nav.html                  # Shared navigation markup
+│   └── layout-loader.js          # Fetches and injects partials
+├── css/                           # Component-based stylesheets
+│   ├── styles.css                # Manifest (@import of all below)
+│   ├── variables.css             # CSS custom properties
+│   ├── base.css                  # Reset & global styles
+│   ├── layout.css                # Header, nav, container
+│   ├── cards.css                 # Cards, stats, status badges
+│   ├── buttons.css               # Button variants
+│   ├── forms.css                 # Forms, validation, evidence upload
+│   ├── tables.css                # Tables, sorting, pagination
+│   ├── notifications.css         # Notification system
+│   ├── reports.css               # Charts, filters, audit trail
+│   ├── utilities.css             # Helpers, responsive, accessibility
+│   └── login.css                 # Login page-specific
 ├── scripts/
-│   ├── main.js           # Core application logic
-│   └── reports.js        # Reports and analytics functionality
-├── qa/                    # Quality Inspector pages
-│   ├── index.html        # Dashboard
-│   ├── create.html       # Create NCR
-│   ├── edit.html         # Edit NCR
-│   ├── reports.html      # Reports
-│   └── communications.html # Communications
-├── eg/                    # Engineering Manager pages
-│   ├── index.html        # Dashboard
-│   ├── create.html       # Engineering Actions
-│   ├── edit.html         # Edit NCR
-│   ├── reports.html      # Reports
-│   └── communications.html # Communications
-├── op/                    # Operations Manager pages
-│   ├── index.html        # Dashboard
-│   ├── create.html       # Operations Actions
-│   ├── edit.html         # Edit NCR
-│   ├── reports.html      # Reports
-│   └── communications.html # Communications
-└── login.html            # Authentication page (entry point)
+│   ├── utils/                    # Shared utilities
+│   │   ├── format.js             # Date/currency formatting
+│   │   ├── dom.js                # Event delegation, DOM helpers
+│   │   └── accessibility.js      # Screen reader, skip links
+│   ├── components/               # Reusable UI components
+│   │   ├── toggle.js             # Universal collapsible sections
+│   │   ├── pagination.js         # Reusable Pagination class
+│   │   ├── sort.js               # Table sorting & indicators
+│   │   ├── notifications.js      # Notification show/close/state
+│   │   ├── drag-drop.js          # File upload via drag-and-drop
+│   │   └── modal.js              # Modal open/close/escape
+│   ├── features/                 # Business logic modules
+│   │   ├── ncr-form.js           # Form validation, submission
+│   │   ├── ncr-data.js           # Sample data, NCR selection
+│   │   ├── communications.js     # Email templates, messaging
+│   │   ├── reports-charts.js     # Chart.js initialization
+│   │   ├── reports-pdf.js        # PDF report generation
+│   │   ├── reports-export.js     # Excel export
+│   │   └── reports-log.js        # NCR log table, filters
+│   └── pages/                    # Thin page entry points
+│       ├── login.js              # Login page init
+│       ├── dashboard.js          # Dashboard init (all roles)
+│       ├── create.js             # Create/edit init (all roles)
+│       ├── communications.js     # Communications init (all roles)
+│       └── reports.js            # Reports init (all roles)
+├── qa/                            # Quality Inspector pages
+├── eg/                            # Engineering Manager pages
+├── op/                            # Operations Manager pages
+├── assets/logo/                   # Application logos
+├── backup_pages/                  # Legacy backup files
+└── login.html                     # Entry point
 ```
 
 ## Getting Started
 
 ### Prerequisites
 - A modern web browser (Chrome, Firefox, Edge, Safari)
-- A local web server (optional, for development)
+- A local HTTP server (required for ES6 modules)
 
 ### Installation
 
 1. Clone or download the repository
-2. Open `login.html` in a web browser
-3. Or, for development, use a local web server:
+2. Start a local web server:
    ```bash
-   # Using Python (serves on port 8000)
+   # Using Python
    python -m http.server 8000
-   
-   # Using Node.js (serves on port 8080 by default)
-   npx http-server
+
+   # Using Node.js
+   npx serve .
    ```
-4. Navigate to `http://localhost:8000/login.html` (Python) or `http://localhost:8080/login.html` (Node.js)
+3. Navigate to `http://localhost:8000/login.html`
+
+> **Note**: Opening files directly via `file://` will not work because ES6 modules require HTTP serving due to CORS restrictions.
 
 ## Usage
 
@@ -106,26 +129,19 @@ Access the system through the login page. The system supports role-based navigat
 - View statistics and KPIs
 - Filter NCRs by date, status, supplier, or department
 - Analyze trends with interactive charts
-- Export to Excel (UI placeholder; file generation not yet implemented)
 
-## Key Pages
+## Architecture
 
-- **login.html**: System entry point
-- **qa/index.html**: Quality Inspector dashboard
-- **eg/index.html**: Engineering Manager dashboard
-- **op/index.html**: Operations Manager dashboard
-- **qa/create.html, eg/create.html, op/create.html**: NCR creation/action forms
-- **qa/edit.html, eg/edit.html, op/edit.html**: NCR editing forms
-- **qa/reports.html, eg/reports.html, op/reports.html**: Reporting and analytics
-- **qa/communications.html, eg/communications.html, op/communications.html**: Communication hub
+### Separation of Concerns
+- **View (HTML)**: Pure markup with `data-action` attributes for event binding. Shared header/nav loaded via `components/layout-loader.js`.
+- **Style (CSS)**: Component-based files imported via a single manifest (`styles.css`). No inline styles.
+- **Functionality (JS)**: ES6 modules organized by responsibility. No inline scripts. No global `window.*` exports.
 
-## PDF Export
-
-The system includes comprehensive PDF export functionality:
-- Exports all summary data from Quality Inspector, Engineering Manager, and Operations Manager sections
-- Automatically formats and structures the report
-- Downloads to the user's default Downloads folder
-- Includes NCR number and timestamp in filename
+### Adding a New Page
+1. Create the HTML file with `<div id="app-header"></div>` and `<div id="app-nav"></div>` placeholders
+2. Add `data-role="qa|eg|op"` to `<body>`
+3. Create or reuse a page entry point in `scripts/pages/`
+4. Use `data-action="functionName"` for event binding
 
 ## Browser Compatibility
 

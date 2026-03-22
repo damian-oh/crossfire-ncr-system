@@ -1,0 +1,672 @@
+/* Forms, Validation & Evidence Upload */
+.form-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.warning-anchor {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+.group {
+    position: relative;
+}
+
+/* Ensure group doesn't constrain fieldset width in EG sections */
+.group > fieldset {
+    display: inline-block;
+}
+
+/* Ensure radio groups inside fieldsets maintain horizontal layout */
+.group > fieldset.radio-group {
+    display: flex;
+    flex-direction: row;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(88, 151, 201, 0.1);
+}
+
+.form-control.is-invalid {
+    border-color: var(--danger-color);
+}
+
+.form-control.has-warning-icon {
+    padding-right: 2.5rem;
+}
+
+.field-warning-icon {
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    transform: translateY(-50%);
+    color: var(--danger-color);
+    font-size: 1.1rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.field-warning-icon i {
+    font-weight: 900;
+}
+
+.has-warning-inline .field-warning-icon {
+    top: 0.75rem;
+    right: 0.75rem;
+    transform: none;
+}
+
+.has-warning-inline {
+    padding-right: 2.5rem;
+}
+
+.field-warning-icon--bottom {
+    top: auto;
+    bottom: 0.65rem;
+    right: 0.75rem;
+    transform: none;
+}
+
+.form-text {
+    font-size: 0.875rem;
+    color: var(--medium-gray);
+    margin-top: 0.25rem;
+}
+
+.form-section {
+    background: var(--light-gray);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid var(--secondary-color);
+}
+
+.form-section h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+/* Evidence Upload Area */
+.evidence-upload {
+    border: 2px dashed var(--border-color);
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    background: var(--light-gray);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.evidence-upload:hover,
+.evidence-upload.dragover {
+    border-color: var(--secondary-color);
+    background: rgba(88, 151, 201, 0.05);
+}
+
+.evidence-upload-icon {
+    font-size: 3rem;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+}
+
+.evidence-upload-text {
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.evidence-upload-hint {
+    color: var(--medium-gray);
+    font-size: 0.9rem;
+}
+
+.evidence-thumbnails {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.evidence-thumbnail {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.evidence-thumbnail img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+}
+
+.evidence-thumbnail .remove-btn {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    background: var(--danger-color);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+/* Camera/Gallery Icons */
+.media-icons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.media-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--secondary-color);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.media-icon:hover {
+    background: var(--primary-color);
+    transform: scale(1.1);
+}
+
+/* Form Validation Styles */
+.invalid-feedback {
+    display: block;
+    width: 100%;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--danger-color);
+}
+
+.form-control.is-invalid {
+    border-color: var(--danger-color);
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+}
+
+/* Ensure textarea invalid state looks exactly the same as input invalid state */
+.form-section textarea.form-control.is-invalid {
+    border-color: var(--danger-color);
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+}
+
+/* Invalid state for checkbox/radio groups */
+.fieldset-invalid {
+    border: 2px solid var(--danger-color);
+    border-radius: 4px;
+    padding: 0.5rem;
+    background-color: rgba(220, 53, 69, 0.05);
+}
+
+.fieldset-invalid .subsection-title {
+    color: var(--danger-color);
+}
+
+/* Removed .fieldset-invalid fieldset rule to prevent double highlighting - only the outer .group container should be highlighted */
+
+/* When fieldset itself has fieldset-invalid class */
+fieldset.fieldset-invalid {
+    border: 2px solid var(--danger-color);
+    border-radius: 4px;
+    padding: 0.5rem 2.5rem 0.5rem 0.5rem;
+    background-color: rgba(220, 53, 69, 0.05);
+    display: inline-block;
+    position: relative;
+    width: fit-content;
+    min-width: auto;
+}
+
+/* Warning icon inside invalid fieldsets (for EG sections) */
+fieldset.fieldset-invalid .field-warning-icon {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    transform: none;
+    color: var(--danger-color);
+    font-size: 1.1rem;
+}
+
+/* Text Muted */
+.text-muted {
+    color: var(--medium-gray) !important;
+}
+
+/* Timeline Styles */
+.timeline-item {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: var(--border-color);
+}
+
+.timeline-item.completed::before {
+    background: var(--success-color);
+}
+
+.timeline-item.current::before {
+    background: var(--warning-color);
+}
+
+/* Enhanced Evidence Upload */
+.evidence-upload.has-files {
+    border-style: solid;
+    border-color: var(--success-color);
+    background: rgba(40, 167, 69, 0.05);
+}
+
+.evidence-upload.has-files .evidence-upload-text {
+    color: var(--success-color);
+}
+
+/* File Type Indicators */
+.file-type-indicator {
+    position: absolute;
+    bottom: 0.25rem;
+    left: 0.25rem;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 0.125rem 0.25rem;
+    border-radius: 3px;
+    font-size: 0.75rem;
+}
+
+/* Document Header Styles */
+.document-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: var(--light-gray);
+    border-radius: 8px;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.company-info h1 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+}
+
+.document-type {
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 0.25rem;
+}
+
+.ncr-meta-row {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.ncr-meta-row .meta-item {
+    display: flex;
+    gap: 0.5rem;
+    align-items: baseline;
+    font-size: 0.95rem;
+    color: var(--dark-gray);
+    white-space: nowrap;
+}
+
+.ncr-meta-row .meta-label {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.ncr-meta-row .meta-value {
+    color: var(--dark-gray);
+}
+
+.document-number, .document-title {
+    font-size: 0.9rem;
+    color: var(--medium-gray);
+    margin-bottom: 0.25rem;
+}
+
+.page-info {
+    text-align: right;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* Form Section Styles */
+
+/* Universal Form Field Alignment - All Screen Sizes */
+.form-section .form-group {
+    margin-bottom: 1.5rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-section .form-group .form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    text-align: left;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-section .form-group .form-control {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.form-section .form-group .form-control:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(88, 151, 201, 0.1);
+}
+
+/* Fix flex containers to ensure proper alignment */
+.form-section .d-flex {
+    align-items: flex-start;
+    gap: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-section .d-flex .form-group {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+/* Specific alignment for cost impact section */
+.form-section .form-group .d-flex {
+    align-items: flex-end;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.form-section .form-group .d-flex .form-control {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* Ensure consistent alignment for all form controls */
+.form-section input[type="text"],
+.form-section input[type="date"],
+.form-section input[type="number"],
+.form-section select,
+.form-section textarea {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0.75rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-section input[type="text"]:focus,
+.form-section input[type="date"]:focus,
+.form-section input[type="number"]:focus,
+.form-section select:focus,
+.form-section textarea:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(88, 151, 201, 0.1);
+}
+
+/* Checkbox and Radio Groups */
+.checkbox-group, .radio-group {
+    border: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.checkbox-item, .radio-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0;
+    margin-right: 0;
+}
+
+.checkbox-item input[type="checkbox"],
+.radio-item input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+}
+
+.checkbox-item label, .radio-item label {
+    margin: 0;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Layout for combined Process & Marking row */
+.process-marking-row {
+    gap: 2rem;
+}
+
+.process-marking-row .group {
+    flex: 1 1 0;
+    min-width: 260px;
+}
+
+.subsection-title {
+    margin: 0 0 0.5rem 0;
+    font-size: 1rem;
+    color: var(--primary-color);
+}
+
+.form-label-with-action {
+    gap: 0.25rem;
+}
+
+.help-inline {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+}
+
+/* NCR Details Grid */
+.ncr-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.sign-off-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+/* Required Field Indicators */
+.required::after {
+    content: " *";
+    color: var(--danger-color);
+    font-weight: bold;
+}
+
+/* Form Legend for Required Fields */
+.form-legend {
+    background: var(--light-gray);
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+    border-left: 3px solid var(--danger-color);
+}
+
+.form-legend p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--dark-gray);
+}
+
+.form-legend strong {
+    color: var(--danger-color);
+}
+
+/* Instruction Text */
+.instruction-text {
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 6px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.instruction-text p {
+    margin: 0;
+    color: #856404;
+}
+
+/* Help Icon Styles */
+.help-icon {
+    background: none;
+    border: none;
+    color: var(--secondary-color);
+    font-size: 1rem;
+    margin-left: 0.5rem;
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+}
+
+.help-icon:hover {
+    background: rgba(88, 151, 201, 0.1);
+    color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.help-icon:focus {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 2px;
+}
+
+/* Help Text Styles */
+.help-text {
+    background: var(--light-gray);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 0.5rem;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.help-text p {
+    margin: 0;
+    color: var(--dark-gray);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* OP Create Page - Preliminary Decision Fieldset Layout
+ * (Extracted from op/create.html inline styles) */
+fieldset[aria-labelledby="preliminary-decision"] {
+    width: fit-content !important;
+    max-width: fit-content !important;
+    display: inline-grid !important;
+    grid-template-columns: repeat(2, auto) !important;
+    gap: 1.25rem !important;
+    align-items: start !important;
+}
+
+fieldset[aria-labelledby="preliminary-decision"].fieldset-invalid {
+    padding-right: 2.5rem !important;
+    width: fit-content !important;
+    max-width: fit-content !important;
+    display: inline-grid !important;
+    grid-template-columns: repeat(2, auto) !important;
+}
+
+fieldset[aria-labelledby="preliminary-decision"].fieldset-invalid .field-warning-icon {
+    right: 0.5rem !important;
+}
+
+fieldset[aria-labelledby="preliminary-decision"] .prelim-radio-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    white-space: nowrap !important;
+}
+
+.group:has(fieldset[aria-labelledby="preliminary-decision"]) {
+    width: fit-content !important;
+    display: inline-block !important;
+}
